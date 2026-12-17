@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jama Masjid Rani Sakarpura — Prayer Times, Calendars & Qibla</title>
+<meta name="description" content="Jama Masjid Rani Sakarpura, Masjid Muhalla, Rani Sakarpura, Bihar 851204. A working golden astrolabe, computed prayer times, Hijri calendar, map and Qibla.">
+<meta name="theme-color" content="#04261e">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{
+  --emerald-950:#04261e;--emerald-900:#063b2e;--emerald-800:#0a5240;--emerald-700:#0d6b53;--emerald-600:#12805f;
+  --aurora-100:#e3f8ef;--aurora-200:#c6efdc;--aurora-300:#9fe3c6;--aurora-400:#6fd1ad;
+  --khaki-50:#f8f4e7;--khaki-100:#f1ead6;--khaki-200:#e4d8b8;--khaki-300:#cfc095;--khaki-500:#a99763;
+  --maroon-900:#3a0e18;--maroon-800:#4f1423;--maroon-700:#681b2d;--maroon-500:#8c2b41;
+  --gold-conic:conic-gradient(from 20deg,#f7e3a1,#c9993b,#fff0b0,#8a6420,#e6bd5b,#f7e3a1);
+  --line:rgba(207,192,149,.22);
+  --glass:linear-gradient(180deg,rgba(248,244,231,.08),rgba(248,244,231,.025));
+  --f-display:'Cinzel',Georgia,serif;--f-body:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+html[lang=hi],html[lang=sa]{--f-display:'Noto Sans Devanagari','Cinzel',serif;--f-body:'Noto Sans Devanagari','Inter',sans-serif}
+html[lang=ar]{--f-display:'Noto Naskh Arabic',serif;--f-body:'Noto Naskh Arabic','Inter',sans-serif}
+html[lang=ur]{--f-display:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;--f-body:'Noto Nastaliq Urdu','Noto Naskh Arabic',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--emerald-950);color:var(--khaki-200);font-family:var(--f-body);line-height:1.65;font-size:16px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 60vmax at 88% -12%,rgba(111,209,173,.17),transparent 60%),
+    radial-gradient(50vmax 50vmax at -12% 32%,rgba(104,27,45,.34),transparent 60%),
+    radial-gradient(70vmax 50vmax at 50% 112%,rgba(13,107,83,.38),transparent 60%)}
+html[lang=ar] body{line-height:1.95}
+html[lang=ur] body{line-height:2.2}
+main,.site-footer{position:relative;z-index:1}
+section[id]{scroll-margin-top:90px}
+a{color:var(--aurora-300)}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+[dir=rtl] .i-dir{transform:scaleX(-1)}
+:focus-visible{outline:3px solid var(--aurora-400);outline-offset:2px}
+.skip{position:absolute;inset-inline-start:.5rem;top:-4rem;background:var(--maroon-700);color:var(--khaki-50);padding:.6rem 1rem;border-radius:8px;z-index:3000}
+.skip:focus{top:.5rem}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* watermark astrolabe */
+#wm{position:fixed;inset:0;margin:auto;width:min(135vmin,1200px);height:min(135vmin,1200px);opacity:.075;pointer-events:none;z-index:0;will-change:transform}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* floating header */
+.site-header{position:sticky;top:10px;z-index:2000;margin:10px auto 0;width:min(1120px,100% - 1.25rem);border-radius:999px;background:rgba(4,38,30,.72);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);color:var(--khaki-100)}
+.bar{display:flex;align-items:center;gap:.6rem;min-height:56px;padding:0 .6rem 0 1.1rem}
+.brand{display:flex;align-items:center;gap:.7rem;color:inherit;text-decoration:none;min-width:0;flex:1}
+.brand-mark{width:28px;height:28px;border-radius:50%;flex:none;background:var(--gold-conic);
+  -webkit-mask:radial-gradient(circle,#000 0 12%,transparent 13% 44%,#000 46%);mask:radial-gradient(circle,#000 0 12%,transparent 13% 44%,#000 46%)}
+.brand-name{font-family:var(--f-display);font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--khaki-50)}
+html[lang=en] .brand-name{letter-spacing:.06em}
+.nav{position:absolute;inset-inline:0;top:calc(100% + 8px);background:rgba(4,38,30,.97);display:none;flex-direction:column;padding:.6rem;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.nav.open{display:flex}
+.nav a{color:var(--khaki-100);text-decoration:none;padding:.7rem .9rem;border-radius:14px;font-size:.95rem}
+.nav a:hover{background:rgba(111,209,173,.14)}
+.tools{display:flex;align-items:center;gap:.45rem}
+select,input[type=date],textarea{font:inherit;color:var(--khaki-50);background:rgba(248,244,231,.06);border:1px solid rgba(207,192,149,.32);border-radius:12px;padding:.5rem .7rem;color-scheme:dark}
+select option{background:var(--emerald-900);color:var(--khaki-50)}
+.tools select{border-radius:999px;padding:.42rem .8rem}
+.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(248,244,231,.05);color:var(--khaki-100);cursor:pointer}
+.icon-btn:hover{background:rgba(111,209,173,.16)}
+@media(min-width:900px){
+  .nav{position:static;display:flex;flex-direction:row;background:none;padding:0;border:0;box-shadow:none;gap:.1rem}
+  .menu-btn{display:none}
+  .brand{flex:none}
+  .bar{justify-content:space-between}
+  .brand-name{font-size:1rem}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background-image:linear-gradient(rgba(207,192,149,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(207,192,149,.06) 1px,transparent 1px);
+  background-size:56px 56px;-webkit-mask:radial-gradient(ellipse at 50% 45%,#000,transparent 72%);mask:radial-gradient(ellipse at 50% 45%,#000,transparent 72%)}
+.hero-bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:.35}
+.hero-stage{display:grid;justify-items:center;gap:1.5rem;padding:3rem 0 3.6rem;text-align:center}
+.hero-head{max-width:800px;display:grid;justify-items:center;gap:.2rem}
+.chip{display:inline-flex;gap:.55rem;align-items:center;padding:.35rem .9rem;border-radius:999px;background:rgba(111,209,173,.1);border:1px solid rgba(111,209,173,.32);color:var(--aurora-200);font-size:.8rem;font-weight:500}
+html[lang=en] .chip{text-transform:uppercase;letter-spacing:.14em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--aurora-400);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(111,209,173,.6)}70%{box-shadow:0 0 0 10px rgba(111,209,173,0)}100%{box-shadow:0 0 0 0 rgba(111,209,173,0)}}
+.bismillah{font-family:'Noto Naskh Arabic',serif;font-size:1.55rem;margin:.6rem 0 .1rem;color:var(--khaki-300);line-height:2}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(2.1rem,6.5vw,4rem);line-height:1.18;margin:.1rem 0 .8rem;
+  background:linear-gradient(180deg,#fff7de,var(--khaki-300) 75%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[lang=en] h1{letter-spacing:.03em}
+.lead{max-width:58ch;font-size:1.08rem;color:var(--khaki-200);margin:0 0 .8rem}
+.addr{display:flex;gap:.5rem;align-items:flex-start;justify-content:center;color:var(--aurora-200);font-size:.92rem;margin:0}
+.cockpit{display:grid;gap:1.2rem;width:100%;align-items:center;justify-items:center}
+.astro-wrap{position:relative;margin:0;width:min(100%,680px);order:-1}
+.astro-wrap::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(circle,rgba(159,227,198,.34),rgba(201,153,59,.12) 45%,transparent 70%);filter:blur(38px);z-index:-1}
+#astro{width:100%;height:auto;display:block;direction:ltr;overflow:visible}
+.astro-cap{margin:.8rem auto 0;max-width:60ch;color:var(--khaki-300);font-size:.82rem;text-align:center}
+.readout{width:100%;max-width:420px;padding:1.2rem 1.35rem;text-align:start}
+.readout h3{margin:0 0 .7rem;font-family:var(--f-display);font-size:1rem;color:var(--khaki-100);font-weight:600}
+.clock-label{margin:0;color:var(--aurora-300);font-size:.78rem}
+.clock{font-size:clamp(2.1rem,6vw,2.8rem);margin:.2rem 0;font-weight:500;color:var(--khaki-50)}
+.clock-date{margin:0;color:var(--khaki-200);font-size:.95rem}
+.kv{display:grid;grid-template-columns:1fr auto;gap:.45rem 1rem;margin:.9rem 0 0;font-size:.88rem}
+.readout h3+.kv{margin-top:0}
+.kv dt{color:var(--aurora-300)}
+.kv dd{margin:0;text-align:end;color:var(--khaki-50)}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+@media(min-width:1040px){
+  .cockpit{grid-template-columns:minmax(230px,1fr) minmax(500px,680px) minmax(230px,1fr)}
+  .astro-wrap{order:0}
+  .readout{justify-self:stretch}
+}
+.alab{font:600 15px var(--f-display);fill:#f1ead6;paint-order:stroke;stroke:#04261e;stroke-width:3.5px;stroke-linejoin:round}
+.alab.s{font:500 9.5px 'Inter',sans-serif;fill:#e4d8b8;stroke-width:2.5px}
+.slab{font:500 12px 'Inter',sans-serif;fill:#f1ead6;paint-order:stroke;stroke:#04261e;stroke-width:3px;stroke-linejoin:round}
+.eng{font-family:'Cinzel',serif;fill:#4a330d}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.3rem;border-radius:999px;border:1px solid transparent;font:inherit;font-weight:600;font-size:.94rem;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,var(--maroon-500),var(--maroon-700));color:var(--khaki-50);box-shadow:0 8px 24px rgba(104,27,45,.45);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn-light{background:var(--khaki-100);color:var(--emerald-950);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.btn-ghost{background:rgba(248,244,231,.05);border-color:var(--khaki-300);color:var(--khaki-100);box-shadow:none}
+.btn-line{background:rgba(248,244,231,.07);border-color:var(--line);color:var(--khaki-50);box-shadow:none}
+.btn-line:hover{background:rgba(111,209,173,.16)}
+.btn-sm{padding:.4rem .85rem;font-size:.84rem}
+.btn[aria-pressed=true]{background:linear-gradient(135deg,var(--emerald-700),var(--emerald-800));box-shadow:0 8px 24px rgba(13,107,83,.4)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* sections */
+.section{padding:4.5rem 0 .5rem}
+.sec-head{margin-bottom:1.6rem}
+.sec-head h2{font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,4.2vw,2.3rem);margin:0 0 .5rem;color:var(--khaki-50);display:flex;align-items:center;gap:.8rem}
+html[lang=en] .sec-head h2{letter-spacing:.05em}
+.sec-head h2::before{content:"";flex:none;width:1.1em;height:1.1em;border-radius:50%;background:var(--gold-conic);
+  -webkit-mask:radial-gradient(circle,transparent 40%,#000 43%);mask:radial-gradient(circle,transparent 40%,#000 43%)}
+.sec-head h2::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--khaki-500),transparent)}
+[dir=rtl] .sec-head h2::after{background:linear-gradient(270deg,var(--khaki-500),transparent)}
+.sec-note{margin:0;color:var(--khaki-300);max-width:78ch;font-size:.95rem}
+.field{display:grid;gap:.45rem}
+.field>label,.field>.lbl{font-weight:600;font-size:.82rem;color:var(--aurora-300)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:rgba(248,244,231,.06);border:1px solid var(--line)}
+.seg button{font:inherit;font-size:.86rem;border:0;background:transparent;color:var(--khaki-200);padding:.42rem .9rem;border-radius:999px;cursor:pointer;transition:background .2s}
+.seg button:hover{background:rgba(111,209,173,.14)}
+.seg button[aria-pressed=true]{background:var(--aurora-200);color:var(--emerald-950);font-weight:600}
+
+/* prayer layout */
+.prayer-grid{display:grid;gap:1.2rem}
+@media(min-width:980px){.prayer-grid{grid-template-columns:minmax(300px,380px) 1fr;align-items:start}}
+.next{display:grid;justify-items:center;gap:1rem;padding:1.8rem 1.2rem;text-align:center}
+.ring{--p:0%;position:relative;width:min(290px,72vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--aurora-400) var(--p),rgba(248,244,231,.1) 0);box-shadow:0 0 50px rgba(111,209,173,.16)}
+.ring::before{content:"";position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--emerald-800),var(--emerald-950) 75%);border:1px solid var(--line)}
+.ring-in{position:relative;display:grid;gap:.1rem;justify-items:center;padding:0 1.4rem}
+.mini{margin:0;color:var(--aurora-300);font-size:.78rem}
+html[lang=en] .mini{text-transform:uppercase;letter-spacing:.12em}
+.next-name{margin:.1rem 0 0;font-family:var(--f-display);font-size:1.7rem;font-weight:600;color:var(--khaki-50);line-height:1.3}
+.next-at{margin:0;color:var(--khaki-300);font-size:1rem}
+#cd-box{margin-top:.5rem}
+.countdown{margin:0;font-size:clamp(1.7rem,6.5vw,2.3rem);font-weight:500;color:var(--aurora-200)}
+.next-off{margin:0;display:flex;gap:.8rem;align-items:center;justify-content:center;flex-wrap:wrap;color:var(--khaki-200);font-size:.92rem}
+.tiles{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{display:grid;gap:.15rem;padding:1rem 1.1rem;border-radius:20px;background:var(--glass);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s,opacity .3s,transform .3s}
+.tile:hover{transform:translateY(-2px)}
+.p-name{font-family:var(--f-display);font-weight:600;font-size:1rem;color:var(--khaki-100)}
+.p-time{font-size:1.4rem;font-weight:500;color:var(--khaki-50)}
+.p-tag{font-size:.74rem;color:var(--aurora-300);font-weight:600;min-height:1.1em}
+.tile.muted{border-style:dashed}
+.tile.muted .p-name,.tile.muted .p-time{color:var(--khaki-300);font-weight:400}
+.tile.is-past{opacity:.55}
+.tile.is-next{opacity:1;background:linear-gradient(180deg,rgba(111,209,173,.22),rgba(111,209,173,.06));border-color:var(--aurora-400);box-shadow:0 0 0 1px var(--aurora-400),0 0 40px rgba(111,209,173,.25)}
+.tile.is-next .p-time{color:var(--aurora-100)}
+.basis{margin:1rem .2rem 0;font-size:.8rem;color:var(--khaki-300)}
+.note{margin:.7rem 0 0;padding:.7rem .9rem;background:rgba(104,27,45,.28);border-inline-start:3px solid var(--maroon-500);border-radius:10px;font-size:.9rem;color:var(--khaki-100)}
+.controls{margin-top:1.2rem;padding:1.3rem;display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* calendars */
+.cal-grid{display:grid;gap:1.1rem}
+@media(min-width:640px){.cal-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.cal-grid{grid-template-columns:repeat(4,1fr)}}
+.cal{padding:1.3rem}
+.cal h3{margin:0 0 .6rem;font-family:var(--f-display);font-size:.95rem;color:var(--khaki-300);font-weight:600}
+.cal-big{margin:0;font-size:1.3rem;font-weight:600;line-height:1.5;color:var(--khaki-50)}
+.cal-sub{margin:.5rem 0 0;font-size:.84rem;color:var(--aurora-300)}
+.cal .seg{margin-top:.8rem}
+.fine{margin:1rem 0 0;color:var(--khaki-300);font-size:.85rem;max-width:90ch}
+
+/* location */
+.loc-grid{display:grid;gap:1.2rem}
+@media(min-width:960px){.loc-grid{grid-template-columns:1.35fr 1fr}}
+.map-tools{margin:.2rem 0 .8rem}
+.map-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.9rem 0 0}
+#map{height:min(62vh,460px);min-height:320px;border-radius:24px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);z-index:1;background:var(--emerald-900)}
+.map-fail{padding:1rem;border:1px dashed var(--maroon-500);border-radius:14px}
+.pin{color:var(--maroon-500);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.pin.kaaba{color:var(--emerald-700)}
+.pin svg{width:36px;height:44px;fill:currentColor;stroke:var(--khaki-50);stroke-width:1.2}
+.facts{margin:0;padding:.6rem 1.3rem}
+.fact{display:grid;gap:.25rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact dt{font-size:.76rem;font-weight:600;color:var(--aurora-300)}
+.fact dd{margin:0;display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;overflow-wrap:anywhere;color:var(--khaki-50)}
+.qibla{margin-top:1.2rem;padding:1.3rem}
+.qibla h3{margin:0 0 .8rem;font-family:var(--f-display);color:var(--khaki-50)}
+.qibla-body{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.compass{position:relative;width:136px;height:136px;border-radius:50%;border:2px solid var(--khaki-500);background:radial-gradient(circle,var(--emerald-700),var(--emerald-950));flex:none;direction:ltr;box-shadow:0 0 30px rgba(111,209,173,.15)}
+.compass .n,.compass .e,.compass .s,.compass .w{position:absolute;font:600 .7rem var(--f-mono);color:var(--khaki-200)}
+.compass .n{top:4px;left:50%;transform:translateX(-50%)}.compass .s{bottom:4px;left:50%;transform:translateX(-50%)}
+.compass .e{right:7px;top:50%;transform:translateY(-50%)}.compass .w{left:7px;top:50%;transform:translateY(-50%)}
+.needle{position:absolute;inset:16px;display:grid;place-items:center;color:var(--aurora-300);transition:transform .6s ease}
+.needle .i{width:100%;height:100%;stroke-width:0;fill:currentColor}
+.q-data{display:grid;gap:.5rem}
+.q-data p{margin:0;font-size:.88rem;color:var(--khaki-300)}
+.q-data strong{display:block;font-size:1.3rem;color:var(--khaki-50)}
+.q-note{margin:1rem 0 0;font-size:.82rem;color:var(--khaki-300)}
+
+/* notes */
+.notes .glass{padding:1.3rem}
+.notes textarea{width:100%;min-height:170px;resize:vertical;line-height:1.7}
+.notes-actions{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:.8rem}
+.status{font-size:.85rem;color:var(--khaki-300)}
+.btn.armed{background:linear-gradient(135deg,var(--maroon-500),var(--maroon-700));color:var(--khaki-50)}
+#notes-print{display:none;white-space:pre-wrap}
+
+/* footer */
+.site-footer{margin-top:4.5rem;padding:2.5rem 0 3rem;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(104,27,45,.2));color:var(--khaki-300)}
+.site-footer p{margin:.4rem 0;font-size:.86rem;max-width:90ch}
+#toast{position:fixed;inset-inline:0;bottom:1.2rem;margin-inline:auto;width:max-content;max-width:90vw;background:var(--emerald-900);color:var(--khaki-50);padding:.6rem 1.1rem;border-radius:999px;border:1px solid var(--aurora-400);box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;z-index:4000}
+#toast.show{opacity:1}
+.print-head{display:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .needle,.tile{transition:none}
+  .dot{animation:none}
+}
+@media print{
+  html{color-scheme:light}
+  body{background:#fff;color:#000}
+  body::before,#wm,.site-header,.hero,.map-col,.controls,.skip,#toast,.notes-actions,.notes textarea,.next .btn,.seg,.icon-btn,.dot{display:none!important}
+  *{color:#000!important;text-shadow:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  .print-head{display:block;margin-bottom:1rem}
+  .print-head h1{-webkit-text-fill-color:#000!important;background:none!important;font-size:1.6rem}
+  .glass,.tile{background:none!important;box-shadow:none!important;backdrop-filter:none!important;border:1px solid #888!important;break-inside:avoid}
+  .ring{background:none!important;box-shadow:none!important;border:1px solid #888}
+  .ring::before{display:none}
+  .section{padding-top:1.2rem}
+  #notes-print{display:block}
+  .site-footer{background:none;border-top:1px solid #888}
+}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></symbol>
+    <symbol id="i-needle" viewBox="0 0 24 24"><path d="M12 2l4.2 10H7.8z"/><path d="M12 22l-4.2-10h8.4z" opacity=".3"/></symbol>
+  </defs>
+</svg>
+
+<svg id="wm" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false"></svg>
+
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name" data-i18n="name">Jama Masjid Rani Sakarpura</span></a>
+    <nav id="nav" class="nav" aria-label="Primary">
+      <a href="#prayer" data-i18n="nav_prayer">Prayer times</a>
+      <a href="#calendars" data-i18n="nav_cal">Calendars</a>
+      <a href="#location" data-i18n="nav_loc">Location &amp; Qibla</a>
+      <a href="#notes" data-i18n="nav_notes">Notes</a>
+    </nav>
+    <div class="tools">
+      <label class="sr-only" for="lang" data-i18n="lang">Language</label>
+      <select id="lang">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ur">اردو</option>
+        <option value="ar">العربية</option>
+        <option value="sa">संस्कृतम्</option>
+      </select>
+      <button type="button" class="icon-btn" id="print-btn" data-i18n-aria="print" aria-label="Print"><svg class="i"><use href="#i-print"/></svg></button>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" data-i18n-aria="menu" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="wrap hero-stage">
+      <div class="hero-head">
+        <span class="chip"><span class="dot" aria-hidden="true"></span><span data-i18n="hero_kicker">Masjid Muhalla · Rani Sakarpura · Bihar</span></span>
+        <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <h1 data-i18n="name">Jama Masjid Rani Sakarpura</h1>
+        <p class="lead" data-i18n="hero_sub"></p>
+        <p class="addr" lang="en" dir="ltr"><svg class="i"><use href="#i-pin"/></svg><span>Masjid Muhalla, Rani Sakarpura, Khagaria District, Bihar 851204, India</span></p>
+      </div>
+
+      <div class="cockpit">
+        <aside class="readout glass">
+          <p class="clock-label" data-i18n="ist_label"></p>
+          <p class="clock num" id="clock">00:00:00</p>
+          <p class="clock-date" id="clock-date"></p>
+          <dl class="kv">
+            <dt data-i18n="solar_time"></dt><dd class="num" id="r-solar">--:--:--</dd>
+            <dt data-i18n="lst"></dt><dd class="num" id="r-lst">--:--:--</dd>
+            <dt data-i18n="eqt"></dt><dd class="num" id="r-eqt">--</dd>
+          </dl>
+        </aside>
+
+        <figure class="astro-wrap">
+          <svg id="astro" viewBox="-470 -600 940 1070" role="img" data-i18n-aria="ast_aria" aria-label="Working golden astrolabe">
+            <defs>
+              <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbeab0"/><stop offset=".18" stop-color="#e2b44f"/><stop offset=".38" stop-color="#fff2bd"/>
+                <stop offset=".55" stop-color="#c9993b"/><stop offset=".75" stop-color="#e6bd5b"/><stop offset="1" stop-color="#8a6420"/>
+              </linearGradient>
+              <linearGradient id="gGoldD" x1="1" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#5a3f12"/><stop offset=".5" stop-color="#a57a26"/><stop offset="1" stop-color="#6b4a12"/>
+              </linearGradient>
+              <radialGradient id="gGoldR" cx=".34" cy=".28" r=".8">
+                <stop offset="0" stop-color="#fffad7" stop-opacity=".55"/><stop offset=".5" stop-color="#fffad7" stop-opacity="0"/><stop offset="1" stop-color="#3c2305" stop-opacity=".35"/>
+              </radialGradient>
+              <linearGradient id="gSheen" x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(30 .5 .5)">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".44" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                <animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="40s" repeatCount="indefinite"/>
+              </linearGradient>
+              <radialGradient id="gPlate" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="350">
+                <stop offset="0" stop-color="#0b4a39"/><stop offset=".7" stop-color="#063b2e"/><stop offset="1" stop-color="#04261e"/>
+              </radialGradient>
+              <radialGradient id="gSky" gradientUnits="userSpaceOnUse" cx="0" cy="-150" r="430">
+                <stop offset="0" stop-color="#12805f" stop-opacity=".95"/><stop offset=".6" stop-color="#0a5240"/><stop offset="1" stop-color="#063b2e"/>
+              </radialGradient>
+              <clipPath id="cpT"><circle r="350"/></clipPath>
+              <filter id="fDrop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".55"/></filter>
+              <filter id="fRete" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="2.5" dy="4" stdDeviation="2.6" flood-color="#000" flood-opacity=".6"/></filter>
+            </defs>
+            <g filter="url(#fDrop)"><g id="a-throne"></g><g id="a-mater"></g></g>
+            <g id="a-plate"></g>
+            <g filter="url(#fRete)"><g id="a-rete"></g></g>
+            <g filter="url(#fRete)"><g id="a-rule"></g></g>
+            <g id="a-labels"></g>
+            <g id="a-pin"></g>
+          </svg>
+          <figcaption class="astro-cap" data-i18n="ast_cap"></figcaption>
+        </figure>
+
+        <aside class="readout glass">
+          <h3 data-i18n="sun_card"></h3>
+          <dl class="kv">
+            <dt data-i18n="sun_alt"></dt><dd class="num" id="s-alt">--</dd>
+            <dt data-i18n="sun_az"></dt><dd class="num" id="s-az">--</dd>
+            <dt data-i18n="sun_dec"></dt><dd class="num" id="s-dec">--</dd>
+            <dt data-i18n="sun_lon"></dt><dd class="num" id="s-lon">--</dd>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="cta">
+        <a class="btn btn-light" href="#prayer"><svg class="i"><use href="#i-cal"/></svg><span data-i18n="cta_times"></span></a>
+        <a class="btn btn-ghost" id="dir-link" href="https://maps.app.goo.gl/9PLbdAATu22HwJcw8" target="_blank" rel="noopener noreferrer"><span data-i18n="cta_dir"></span><svg class="i i-dir"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap print-head">
+    <h1 data-i18n="name">Jama Masjid Rani Sakarpura</h1>
+    <p lang="en" dir="ltr">Masjid Muhalla, Rani Sakarpura, Khagaria District, Bihar 851204, India · <span class="js-coords"></span> · Plus Code <span class="js-plus"></span></p>
+  </div>
+
+  <!-- PRAYER TIMES -->
+  <section id="prayer" class="section wrap rv" aria-labelledby="h-prayer">
+    <header class="sec-head">
+      <h2 id="h-prayer" data-i18n="pt_title">Prayer times</h2>
+      <p class="sec-note" data-i18n="pt_note"></p>
+    </header>
+
+    <div class="prayer-grid">
+      <div class="next glass">
+        <div class="ring" id="ring">
+          <div class="ring-in">
+            <p class="mini" data-i18n="next"></p>
+            <p class="next-name" id="next-name">—</p>
+            <p class="next-at num" id="next-at">--:--:--</p>
+            <div id="cd-box">
+              <p class="mini" data-i18n="countdown_in"></p>
+              <p class="countdown num" id="countdown" role="timer">00:00:00</p>
+            </div>
+          </div>
+        </div>
+        <p class="next-off" id="next-off" hidden><span data-i18n="for_today"></span><button type="button" class="btn btn-sm" id="go-today" data-i18n="go_today"></button></p>
+      </div>
+
+      <div class="prayer-main">
+        <ul class="tiles" id="plist"></ul>
+        <p class="basis num" id="basis"></p>
+        <p class="note" id="friday-note" data-i18n="friday" hidden></p>
+
+        <div class="glass controls">
+          <div class="field">
+            <label for="date" data-i18n="date">Date</label>
+            <div class="row">
+              <input type="date" id="date" min="1900-01-01" max="2100-12-31">
+              <button type="button" class="btn btn-sm btn-line" id="today-btn" data-i18n="today"></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="l-asr" data-i18n="asr_label"></span>
+            <div class="seg" role="group" aria-labelledby="l-asr" id="seg-asr">
+              <button type="button" data-asr="2" data-i18n="asr_hanafi"></button>
+              <button type="button" data-asr="1" data-i18n="asr_std"></button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl" id="l-mag" data-i18n="mag_label"></span>
+            <div class="seg" role="group" aria-labelledby="l-mag" id="seg-mag">
+              <button type="button" data-mag="-5" class="num">−5</button>
+              <button type="button" data-mag="0" class="num">0</button>
+              <button type="button" data-mag="5" class="num">+5</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="method" data-i18n="method_label"></label>
+            <select id="method">
+              <option value="karachi" data-i18n="m_karachi"></option>
+              <option value="mwl" data-i18n="m_mwl"></option>
+              <option value="egypt" data-i18n="m_egypt"></option>
+              <option value="isna" data-i18n="m_isna"></option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDARS -->
+  <section id="calendars" class="section wrap rv" aria-labelledby="h-cal">
+    <header class="sec-head"><h2 id="h-cal" data-i18n="cal_title">Calendars</h2></header>
+    <div class="cal-grid">
+      <article class="glass cal"><h3 data-i18n="greg"></h3><p class="cal-big" id="cal-greg"></p></article>
+      <article class="glass cal">
+        <h3 data-i18n="hijri"></h3><p class="cal-big" id="cal-hijri"></p>
+        <p class="cal-sub" id="cal-hijri-eve"></p>
+        <p class="cal-sub"><span data-i18n="offset"></span></p>
+        <div class="seg" role="group" id="seg-moon" data-i18n-aria="offset" aria-label="Moon-sighting offset">
+          <button type="button" data-moon="-2" class="num">−2</button>
+          <button type="button" data-moon="-1" class="num">−1</button>
+          <button type="button" data-moon="0" class="num">0</button>
+          <button type="button" data-moon="1" class="num">+1</button>
+          <button type="button" data-moon="2" class="num">+2</button>
+        </div>
+      </article>
+      <article class="glass cal"><h3 data-i18n="shamsi"></h3><p class="cal-big" id="cal-shamsi"></p></article>
+      <article class="glass cal"><h3 data-i18n="jd"></h3><p class="cal-big num" id="cal-jd">0</p><p class="cal-sub num" id="cal-jdn"></p></article>
+    </div>
+    <p class="fine" data-i18n="hijri_note"></p>
+    <p class="fine" data-i18n="jd_note"></p>
+    <p class="fine" data-i18n="clock_note"></p>
+  </section>
+
+  <!-- LOCATION + QIBLA -->
+  <section id="location" class="section wrap rv" aria-labelledby="h-loc">
+    <header class="sec-head"><h2 id="h-loc" data-i18n="loc_title">Location &amp; Qibla</h2></header>
+    <div class="loc-grid">
+      <div class="map-col">
+        <div class="map-tools seg" role="group" id="seg-layer" style="display:inline-flex">
+          <button type="button" data-layer="street" data-i18n="street"></button>
+          <button type="button" data-layer="satellite" data-i18n="sat"></button>
+          <button type="button" data-layer="terrain" data-i18n="terr"></button>
+        </div>
+        <div id="map" dir="ltr" role="region" data-i18n-aria="map_aria" aria-label="Map"></div>
+        <p class="map-fail" id="map-fail" hidden><span data-i18n="map_fail"></span> <a id="maps-fallback" href="https://maps.app.goo.gl/9PLbdAATu22HwJcw8" target="_blank" rel="noopener noreferrer" data-i18n="open_maps"></a></p>
+        <div class="map-actions">
+          <button type="button" class="btn" id="qibla-toggle" aria-pressed="false"><svg class="i"><use href="#i-needle"/></svg><span id="qibla-toggle-txt" data-i18n="show_q"></span></button>
+          <a class="btn btn-line" id="maps-link" href="https://maps.app.goo.gl/9PLbdAATu22HwJcw8" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-pin"/></svg><span data-i18n="open_maps"></span></a>
+        </div>
+      </div>
+      <div class="info-col">
+        <dl class="glass facts">
+          <div class="fact"><dt data-i18n="address"></dt><dd><span lang="en" dir="ltr">Masjid Muhalla, Rani Sakarpura, Khagaria District, Bihar 851204, India</span><button type="button" class="btn btn-sm btn-line" data-copy="address"><svg class="i"><use href="#i-copy"/></svg><span data-i18n="copy"></span></button></dd></div>
+          <div class="fact"><dt data-i18n="pluscode"></dt><dd><span class="num"><span class="js-plus-short"></span> · <span class="js-plus"></span></span><button type="button" class="btn btn-sm btn-line" data-copy="plus"><svg class="i"><use href="#i-copy"/></svg><span data-i18n="copy"></span></button></dd></div>
+          <div class="fact"><dt data-i18n="coords"></dt><dd><span class="num js-coords"></span><button type="button" class="btn btn-sm btn-line" data-copy="coords"><svg class="i"><use href="#i-copy"/></svg><span data-i18n="copy"></span></button></dd></div>
+          <div class="fact"><dt data-i18n="dms"></dt><dd><span class="num" id="dms"></span></dd></div>
+          <div class="fact"><dt data-i18n="tz"></dt><dd><span class="num">IST (UTC+05:30)</span></dd></div>
+        </dl>
+        <div class="glass qibla">
+          <h3 data-i18n="qibla_title"></h3>
+          <div class="qibla-body">
+            <div class="compass" aria-hidden="true"><span class="n">N</span><span class="e">E</span><span class="s">S</span><span class="w">W</span><div class="needle" id="needle"><svg class="i"><use href="#i-needle"/></svg></div></div>
+            <div class="q-data">
+              <p><span data-i18n="bearing"></span><strong class="num" id="q-bearing"></strong></p>
+              <p><span data-i18n="distance"></span><strong class="num" id="q-dist"></strong></p>
+            </div>
+          </div>
+          <p class="q-note" data-i18n="qibla_note"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section id="notes" class="section wrap notes rv" aria-labelledby="h-notes">
+    <header class="sec-head"><h2 id="h-notes" data-i18n="notes_title">My notes</h2><p class="sec-note" data-i18n="notes_hint"></p></header>
+    <div class="glass">
+      <label class="sr-only" for="notes-text" data-i18n="notes_title"></label>
+      <textarea id="notes-text" data-i18n-ph="notes_ph" placeholder="Write a reminder…"></textarea>
+      <div class="notes-actions">
+        <button type="button" class="btn btn-sm btn-line" id="notes-clear" data-i18n="notes_clear"></button>
+        <span class="status" id="notes-status" role="status"></span>
+      </div>
+      <div id="notes-print"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p data-i18n="foot"></p>
+    <p lang="en" dir="ltr">Jama Masjid Rani Sakarpura · Masjid Muhalla, Rani Sakarpura, Khagaria District, Bihar 851204, India · <span class="num js-coords"></span></p>
+    <p lang="en" dir="ltr">Maps: © OpenStreetMap contributors · Imagery © Esri · Terrain © OpenTopoMap (CC-BY-SA) · Map library: <a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a></p>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(() => {
+'use strict';
+document.documentElement.classList.add('js');
+
+/* ================= constants ================= */
+/* Coordinates as read from the location screen: N 25° 32' 54.8", E 086° 18' 11.28", UTC+5.5 */
+const DMS = { lat: [25, 32, 54.8], lon: [86, 18, 11.28] };
+const dmsToDeg = (a) => a[0] + a[1] / 60 + a[2] / 3600;
+const SITE = {
+  lat: dmsToDeg(DMS.lat), lon: dmsToDeg(DMS.lon),
+  /* Plus Code from the Google Maps listing "Jama Masjid Rani Sakarpura" */
+  plus: '7MQ8G8X3+C7C', plusShort: 'G8X3+C7C',
+  address: 'Masjid Muhalla, Rani Sakarpura, Khagaria District, Bihar 851204, India',
+  maps: 'https://maps.app.goo.gl/9PLbdAATu22HwJcw8'
+};
+const COORD = `${SITE.lat.toFixed(6)}° N, ${SITE.lon.toFixed(6)}° E`;
+const LATTXT = `${SITE.lat.toFixed(6)}° N`;
+const KAABA = { lat: 21.4225, lon: 39.8262 };
+const TZ_MIN = 330;
+const RTL = new Set(['ur', 'ar']);
+const METHODS = { karachi: { fajr: 18, isha: 18 }, mwl: { fajr: 18, isha: 17 }, egypt: { fajr: 19.5, isha: 17.5 }, isna: { fajr: 15, isha: 15 } };
+const SEQ = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+/* Optional: put a photograph of the masjid here (file path or URL) to use it as a hero backdrop. */
+const HERO_PHOTO = '';
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ================= i18n ({c} = coordinates, {lat} = latitude) ================= */
+const I18N = {
+en: {
+  skip:'Skip to content', name:'Jama Masjid Rani Sakarpura', nav_prayer:'Prayer times', nav_cal:'Calendars', nav_loc:'Location & Qibla', nav_notes:'Notes',
+  lang:'Language', menu:'Menu', print:'Print',
+  hero_kicker:'Masjid Muhalla · Rani Sakarpura · Bihar',
+  hero_sub:'Prayer times, calendars, directions and Qibla for the community — read from the sky itself.',
+  cta_times:'View prayer times', cta_dir:'Get directions', ist_label:'Indian Standard Time · UTC+05:30',
+  ast_aria:'Working golden astrolabe set for the masjid latitude',
+  ast_cap:'A working astrolabe computed for {lat}: the star-map (rete) turns with the sky and the rule follows the Sun. East is on the right, as when facing north. Fajr, Sunrise, Asr, Maghrib and Isha appear as altitude lines. Star positions are J2000.',
+  sun_card:'The Sun · live', solar_time:'Apparent solar time', lst:'Local sidereal time', eqt:'Equation of time', sun_alt:'Altitude', sun_az:'Azimuth (from N)', sun_dec:'Declination', sun_lon:'Ecliptic longitude',
+  next:'Next prayer', countdown_in:'Time remaining', for_today:"The live countdown is available for today's date.", go_today:'Go to today', tomorrow:'tomorrow',
+  pt_title:'Prayer times',
+  pt_note:'Computed astronomical (ephemeris) times for {c} — not the official jamat (congregation) times of the masjid. Please confirm jamat timings with the masjid committee.',
+  date:'Date', today:'Today', asr_label:'Asr method', asr_hanafi:'Hanafi (2×)', asr_std:'Standard (1×)', mag_label:'Maghrib offset', min:'min',
+  method_label:'Fajr / Isha angles', m_karachi:'Karachi · 18° / 18°', m_mwl:'Muslim World League · 18° / 17°', m_egypt:'Egyptian · 19.5° / 17.5°', m_isna:'ISNA · 15° / 15°',
+  fajr:'Fajr', sunrise:'Sunrise', dhuhr:'Dhuhr', jumuah:"Jumu'ah", asr:'Asr', maghrib:'Maghrib', isha:'Isha',
+  friday:"Friday: Jumu'ah is offered within the Dhuhr window; the congregation time is set by the masjid.",
+  cal_title:'Calendars', greg:'Gregorian', hijri:'Lunar Hijri', shamsi:'Solar Hijri (Shamsi)', jd:'Julian Day', offset:'Moon-sighting offset (days)', ah:'AH', sh:'SH', after_mag:'after Maghrib · next Hijri day has begun',
+  hijri_note:'The Hijri date is an arithmetic (tabular) calculation; the true start of a month depends on local moon sighting, so adjust the offset as needed. The Hijri day begins at sunset (Maghrib).',
+  jd_note:'Julian Day counts from 12:00 UTC; it is shown for the selected date at the current IST clock time.',
+  clock_note:'Date and time follow your device clock (shown in IST). Keep automatic time enabled for accuracy.',
+  loc_title:'Location & Qibla', address:'Address', pluscode:'Plus Code', coords:'Coordinates', dms:'Degrees · minutes · seconds', tz:'Time zone',
+  copy:'Copy', copied:'Copied', copy_fail:'Could not copy — please select the text and copy it manually.', open_maps:'Open in Google Maps',
+  street:'Street', sat:'Satellite', terr:'Terrain', map_aria:'Map of the masjid location',
+  qibla_title:'Qibla', bearing:'Bearing from true north', distance:'Distance to the Kaaba', show_q:'Show Qibla line', hide_q:'Hide Qibla line',
+  qibla_note:'Great-circle bearing from the coordinates above to the Kaaba (21.4225° N, 39.8262° E). Verify with a compass on site; magnetic declination applies.',
+  map_fail:'The interactive map could not load.',
+  notes_title:'My notes', notes_hint:'Stored only in this browser on this device (localStorage). Nothing is uploaded.', notes_ph:'Write a reminder…',
+  notes_saved:'Saved', notes_clear:'Clear notes', notes_confirm:'Tap again to confirm', notes_cleared:'Notes cleared',
+  foot:'Prayer times on this page are computed solar ephemeris values for the stated coordinates, not official jamat times. The Hijri date is a tabular calculation with a manual moon-sighting offset. No construction year, capacity, imam or donation details are stated because none have been verified.'
+},
+hi: {
+  skip:'सामग्री पर जाएँ', name:'जामा मस्जिद रानी सकरपुरा', nav_prayer:'नमाज़ के समय', nav_cal:'कैलेंडर', nav_loc:'स्थान व क़िब्ला', nav_notes:'नोट्स',
+  lang:'भाषा', menu:'मेनू', print:'प्रिंट',
+  hero_kicker:'मस्जिद मोहल्ला · रानी सकरपुरा · बिहार',
+  hero_sub:'समुदाय के लिए नमाज़ के समय, कैलेंडर, दिशा-निर्देश और क़िब्ला — सीधे आकाश से पढ़े हुए।',
+  cta_times:'नमाज़ के समय देखें', cta_dir:'रास्ता देखें', ist_label:'भारतीय मानक समय · UTC+05:30',
+  ast_aria:'मस्जिद के अक्षांश के लिए चलता-फिरता सुनहरा एस्ट्रोलैब',
+  ast_cap:'{lat} के लिए गणना किया हुआ कार्यशील एस्ट्रोलैब: तारा-मानचित्र (रीटे) आकाश के साथ घूमता है और रूल सूर्य का अनुसरण करता है। पूर्व दाईं ओर है, जैसे उत्तर की ओर मुख करने पर। फ़ज्र, सूर्योदय, अस्र, मग़रिब और इशा ऊँचाई-रेखाओं के रूप में दिखाए गए हैं। तारों की स्थिति J2000 है।',
+  sun_card:'सूर्य · अभी', solar_time:'स्पष्ट सौर समय', lst:'स्थानीय नाक्षत्र समय', eqt:'समय-समीकरण', sun_alt:'ऊँचाई', sun_az:'दिगंश (उत्तर से)', sun_dec:'क्रांति (डेक्लिनेशन)', sun_lon:'क्रांतिवृत्तीय देशांतर',
+  next:'अगली नमाज़', countdown_in:'शेष समय', for_today:'लाइव उलटी गिनती केवल आज की तारीख़ के लिए उपलब्ध है।', go_today:'आज पर जाएँ', tomorrow:'कल',
+  pt_title:'नमाज़ के समय',
+  pt_note:'ये समय {c} के लिए खगोलीय गणना से निकाले गए हैं — ये मस्जिद के आधिकारिक जमाअत समय नहीं हैं। जमाअत का समय कृपया मस्जिद कमेटी से पूछ लें।',
+  date:'तारीख़', today:'आज', asr_label:'अस्र की विधि', asr_hanafi:'हनफ़ी (2×)', asr_std:'मानक (1×)', mag_label:'मग़रिब समायोजन', min:'मिनट',
+  method_label:'फ़ज्र / इशा के कोण', m_karachi:'कराची · 18° / 18°', m_mwl:'मुस्लिम वर्ल्ड लीग · 18° / 17°', m_egypt:'मिस्र · 19.5° / 17.5°', m_isna:'ISNA · 15° / 15°',
+  fajr:'फ़ज्र', sunrise:'सूर्योदय', dhuhr:'ज़ुहर', jumuah:'जुमा', asr:'अस्र', maghrib:'मग़रिब', isha:'इशा',
+  friday:'शुक्रवार: जुमा की नमाज़ ज़ुहर के समय में अदा होती है; जमाअत का समय मस्जिद तय करती है।',
+  cal_title:'कैलेंडर', greg:'ग्रेगोरियन', hijri:'चंद्र हिजरी', shamsi:'सौर हिजरी (शम्सी)', jd:'जूलियन दिवस', offset:'चाँद दिखने का समायोजन (दिन)', ah:'हि.', sh:'शम्सी', after_mag:'मग़रिब के बाद · अगला हिजरी दिन शुरू हो चुका है',
+  hijri_note:'हिजरी तारीख़ गणितीय (तालिका-आधारित) है; महीने की वास्तविक शुरुआत स्थानीय चाँद दिखने पर निर्भर करती है, इसलिए ज़रूरत हो तो समायोजन बदलें। हिजरी दिन सूर्यास्त (मग़रिब) से शुरू होता है।',
+  jd_note:'जूलियन दिवस 12:00 UTC से गिना जाता है; यह चुनी गई तारीख़ और वर्तमान IST समय के लिए दिखाया गया है।',
+  clock_note:'तारीख़ और समय आपके डिवाइस की घड़ी (IST में) से लिए जाते हैं। सटीकता के लिए स्वचालित समय चालू रखें।',
+  loc_title:'स्थान और क़िब्ला', address:'पता', pluscode:'प्लस कोड', coords:'निर्देशांक', dms:'अंश · कला · विकला', tz:'समय क्षेत्र',
+  copy:'कॉपी', copied:'कॉपी हो गया', copy_fail:'कॉपी नहीं हो सका — कृपया पाठ चुनकर कॉपी करें।', open_maps:'Google Maps में खोलें',
+  street:'सड़क', sat:'उपग्रह', terr:'भू-आकृति', map_aria:'मस्जिद के स्थान का नक़्शा',
+  qibla_title:'क़िब्ला', bearing:'उत्तर (सत्य) से दिशा-कोण', distance:'काबा तक दूरी', show_q:'क़िब्ला रेखा दिखाएँ', hide_q:'क़िब्ला रेखा छिपाएँ',
+  qibla_note:'ऊपर दिए निर्देशांक से काबा (21.4225° उत्तर, 39.8262° पूर्व) तक महा-वृत्त की दिशा। मौके पर कंपास से मिलान करें; चुंबकीय विचलन लागू होता है।',
+  map_fail:'इंटरैक्टिव नक़्शा लोड नहीं हो सका।',
+  notes_title:'मेरे नोट्स', notes_hint:'केवल इसी डिवाइस के ब्राउज़र में सहेजा जाता है (localStorage)। कुछ भी अपलोड नहीं होता।', notes_ph:'यहाँ याद-दिहानी लिखें…',
+  notes_saved:'सहेजा गया', notes_clear:'नोट्स साफ़ करें', notes_confirm:'पुष्टि के लिए फिर दबाएँ', notes_cleared:'नोट्स साफ़ किए गए',
+  foot:'इस पृष्ठ के नमाज़ समय दिए गए निर्देशांक के लिए गणना किए गए खगोलीय मान हैं, आधिकारिक जमाअत समय नहीं। हिजरी तारीख़ तालिका-आधारित है और उसमें हाथ से चाँद दिखने का समायोजन है। निर्माण-वर्ष, क्षमता, इमाम या चंदे का कोई विवरण यहाँ नहीं दिया गया है क्योंकि वह प्रमाणित नहीं है।'
+},
+ur: {
+  skip:'مواد پر جائیں', name:'جامع مسجد رانی سکرپورہ', nav_prayer:'نماز کے اوقات', nav_cal:'کیلنڈر', nav_loc:'مقام اور قبلہ', nav_notes:'نوٹس',
+  lang:'زبان', menu:'مینو', print:'پرنٹ',
+  hero_kicker:'مسجد محلہ · رانی سکرپورہ · بہار',
+  hero_sub:'برادری کے لیے نماز کے اوقات، کیلنڈر، راستہ اور قبلہ — براہِ راست آسمان سے پڑھے ہوئے۔',
+  cta_times:'نماز کے اوقات دیکھیں', cta_dir:'راستہ دیکھیں', ist_label:'ہندوستانی معیاری وقت · UTC+05:30',
+  ast_aria:'مسجد کے عرض بلد کے لیے فعال سنہری اسطرلاب',
+  ast_cap:'{lat} کے لیے حساب شدہ فعال اسطرلاب: ستاروں کا نقشہ (ریٹے) آسمان کے ساتھ گھومتا ہے اور رول سورج کے ساتھ چلتا ہے۔ مشرق دائیں جانب ہے، جیسے شمال کی طرف رخ کرنے پر۔ فجر، طلوع، عصر، مغرب اور عشاء کو بلندی کی لکیروں کے طور پر دکھایا گیا ہے۔ ستاروں کے مقام J2000 ہیں۔',
+  sun_card:'سورج · براہِ راست', solar_time:'ظاہری شمسی وقت', lst:'مقامی نجمی وقت', eqt:'معادلۂ وقت', sun_alt:'بلندی', sun_az:'سمت (شمال سے)', sun_dec:'میلان (ڈیکلینیشن)', sun_lon:'طولِ بروجی',
+  next:'اگلی نماز', countdown_in:'باقی وقت', for_today:'براہِ راست الٹی گنتی صرف آج کی تاریخ کے لیے دستیاب ہے۔', go_today:'آج پر جائیں', tomorrow:'کل',
+  pt_title:'نماز کے اوقات',
+  pt_note:'یہ اوقات {c} کے لیے فلکی حساب سے نکالے گئے ہیں — یہ مسجد کے سرکاری جماعت کے اوقات نہیں ہیں۔ جماعت کا وقت براہِ کرم مسجد کمیٹی سے معلوم کر لیں۔',
+  date:'تاریخ', today:'آج', asr_label:'عصر کا طریقہ', asr_hanafi:'حنفی (2×)', asr_std:'معیاری (1×)', mag_label:'مغرب میں ردوبدل', min:'منٹ',
+  method_label:'فجر / عشاء کے زاویے', m_karachi:'کراچی · 18° / 18°', m_mwl:'مسلم ورلڈ لیگ · 18° / 17°', m_egypt:'مصری · 19.5° / 17.5°', m_isna:'ISNA · 15° / 15°',
+  fajr:'فجر', sunrise:'طلوعِ آفتاب', dhuhr:'ظہر', jumuah:'جمعہ', asr:'عصر', maghrib:'مغرب', isha:'عشاء',
+  friday:'جمعہ: نمازِ جمعہ ظہر کے وقت میں ادا ہوتی ہے؛ جماعت کا وقت مسجد طے کرتی ہے۔',
+  cal_title:'کیلنڈر', greg:'عیسوی', hijri:'قمری ہجری', shamsi:'شمسی ہجری', jd:'جولین دن', offset:'رویتِ ہلال کا ردوبدل (دن)', ah:'ھ', sh:'ھ.ش', after_mag:'مغرب کے بعد · اگلا ہجری دن شروع ہو چکا ہے',
+  hijri_note:'ہجری تاریخ حسابی (جدولی) ہے؛ مہینے کا اصل آغاز مقامی رویتِ ہلال پر منحصر ہے، اس لیے ضرورت ہو تو ردوبدل بدلیں۔ ہجری دن غروبِ آفتاب (مغرب) سے شروع ہوتا ہے۔',
+  jd_note:'جولین دن 12:00 UTC سے شمار ہوتا ہے؛ یہاں منتخب تاریخ اور موجودہ IST وقت کے لیے دکھایا گیا ہے۔',
+  clock_note:'تاریخ اور وقت آپ کے ڈیوائس کی گھڑی (IST میں) سے لیے جاتے ہیں۔ درستگی کے لیے خودکار وقت آن رکھیں۔',
+  loc_title:'مقام اور قبلہ', address:'پتہ', pluscode:'پلس کوڈ', coords:'نقاط', dms:'ڈگری · منٹ · سیکنڈ', tz:'ٹائم زون',
+  copy:'کاپی', copied:'کاپی ہو گیا', copy_fail:'کاپی نہ ہو سکا — براہِ کرم متن منتخب کر کے کاپی کریں۔', open_maps:'Google Maps میں کھولیں',
+  street:'سڑک', sat:'سیٹلائٹ', terr:'زمینی ساخت', map_aria:'مسجد کے مقام کا نقشہ',
+  qibla_title:'قبلہ', bearing:'سمتِ شمال (حقیقی) سے زاویہ', distance:'کعبہ تک فاصلہ', show_q:'قبلہ لکیر دکھائیں', hide_q:'قبلہ لکیر چھپائیں',
+  qibla_note:'اوپر دیے گئے نقاط سے کعبہ (21.4225° شمال، 39.8262° مشرق) تک عظیم دائرے کی سمت۔ موقع پر قطب نما سے ملا لیں؛ مقناطیسی انحراف لاگو ہوتا ہے۔',
+  map_fail:'انٹرایکٹو نقشہ لوڈ نہ ہو سکا۔',
+  notes_title:'میرے نوٹس', notes_hint:'صرف اسی ڈیوائس کے براؤزر میں محفوظ ہوتے ہیں (localStorage)۔ کچھ اپ لوڈ نہیں ہوتا۔', notes_ph:'یہاں یاد دہانی لکھیں…',
+  notes_saved:'محفوظ ہو گیا', notes_clear:'نوٹس صاف کریں', notes_confirm:'تصدیق کے لیے دوبارہ دبائیں', notes_cleared:'نوٹس صاف ہو گئے',
+  foot:'اس صفحے کے نماز کے اوقات دیے گئے نقاط کے لیے حساب کیے گئے فلکی اوقات ہیں، سرکاری جماعت کے اوقات نہیں۔ ہجری تاریخ جدولی ہے اور اس میں ہاتھ سے رویتِ ہلال کا ردوبدل ہوتا ہے۔ تعمیر کا سال، گنجائش، امام یا چندے کی کوئی تفصیل یہاں نہیں دی گئی کیونکہ وہ تصدیق شدہ نہیں۔'
+},
+ar: {
+  skip:'انتقل إلى المحتوى', name:'المسجد الجامع – رانی ساكربورا', nav_prayer:'أوقات الصلاة', nav_cal:'التقاويم', nav_loc:'الموقع والقبلة', nav_notes:'ملاحظات',
+  lang:'اللغة', menu:'القائمة', print:'طباعة',
+  hero_kicker:'محلة المسجد · رانی ساكربورا · بيهار',
+  hero_sub:'أوقات الصلاة والتقاويم والاتجاهات والقبلة لأهل الحي — مقروءة من السماء مباشرة.',
+  cta_times:'عرض أوقات الصلاة', cta_dir:'الحصول على الاتجاهات', ist_label:'توقيت الهند الرسمي · UTC+05:30',
+  ast_aria:'إسطرلاب ذهبي عامل مضبوط على خط عرض المسجد',
+  ast_cap:'إسطرلاب عامل محسوب لخط العرض {lat}: تدور خريطة النجوم (العنكبوت) مع السماء وتتبع المسطرة الشمس. الشرق إلى اليمين كما لو كنت تواجه الشمال. تظهر الفجر والشروق والعصر والمغرب والعشاء كخطوط ارتفاع. مواقع النجوم بحسب J2000.',
+  sun_card:'الشمس · مباشر', solar_time:'التوقيت الشمسي الظاهري', lst:'التوقيت النجمي المحلي', eqt:'معادلة الزمن', sun_alt:'الارتفاع', sun_az:'السمت (من الشمال)', sun_dec:'الميل', sun_lon:'الطول البروجي',
+  next:'الصلاة القادمة', countdown_in:'الوقت المتبقي', for_today:'العدّ التنازلي المباشر متاح لتاريخ اليوم فقط.', go_today:'الذهاب إلى اليوم', tomorrow:'غدًا',
+  pt_title:'أوقات الصلاة',
+  pt_note:'هذه الأوقات محسوبة فلكيًا للإحداثيات {c} — وليست أوقات الجماعة الرسمية للمسجد. يُرجى تأكيد موعد الجماعة مع لجنة المسجد.',
+  date:'التاريخ', today:'اليوم', asr_label:'طريقة العصر', asr_hanafi:'حنفي (مِثلان)', asr_std:'قياسي (مِثل)', mag_label:'تعديل المغرب', min:'د',
+  method_label:'زاويتا الفجر / العشاء', m_karachi:'كراتشي · 18° / 18°', m_mwl:'رابطة العالم الإسلامي · 18° / 17°', m_egypt:'الهيئة المصرية · 19.5° / 17.5°', m_isna:'ISNA · 15° / 15°',
+  fajr:'الفجر', sunrise:'الشروق', dhuhr:'الظهر', jumuah:'الجمعة', asr:'العصر', maghrib:'المغرب', isha:'العشاء',
+  friday:'الجمعة: تُؤدّى صلاة الجمعة في وقت الظهر؛ ويحدد المسجد موعد الجماعة.',
+  cal_title:'التقاويم', greg:'الميلادي', hijri:'الهجري القمري', shamsi:'الهجري الشمسي', jd:'اليوم الجولياني', offset:'تعديل رؤية الهلال (أيام)', ah:'هـ', sh:'هـ.ش', after_mag:'بعد المغرب · بدأ اليوم الهجري التالي',
+  hijri_note:'التاريخ الهجري محسوب حسابيًا (جدوليًا)؛ أما بداية الشهر الفعلية فتعتمد على رؤية الهلال محليًا، فعدّل الإزاحة عند الحاجة. ويبدأ اليوم الهجري من الغروب (المغرب).',
+  jd_note:'يُحسب اليوم الجولياني من الساعة 12:00 بالتوقيت العالمي؛ ويُعرض هنا للتاريخ المختار ووقت الهند الحالي.',
+  clock_note:'يُؤخذ التاريخ والوقت من ساعة جهازك (بتوقيت الهند). فعّل الوقت التلقائي لضمان الدقة.',
+  loc_title:'الموقع والقبلة', address:'العنوان', pluscode:'بلس كود', coords:'الإحداثيات', dms:'درجات · دقائق · ثوانٍ', tz:'المنطقة الزمنية',
+  copy:'نسخ', copied:'تم النسخ', copy_fail:'تعذّر النسخ — يُرجى تحديد النص ونسخه يدويًا.', open_maps:'افتح في خرائط Google',
+  street:'شوارع', sat:'قمر صناعي', terr:'تضاريس', map_aria:'خريطة موقع المسجد',
+  qibla_title:'القبلة', bearing:'الاتجاه من الشمال الحقيقي', distance:'المسافة إلى الكعبة', show_q:'إظهار خط القبلة', hide_q:'إخفاء خط القبلة',
+  qibla_note:'اتجاه الدائرة العظمى من الإحداثيات أعلاه إلى الكعبة (21.4225° شمالًا، 39.8262° شرقًا). تحقق بالبوصلة في الموقع؛ فالانحراف المغناطيسي مؤثر.',
+  map_fail:'تعذّر تحميل الخريطة التفاعلية.',
+  notes_title:'ملاحظاتي', notes_hint:'تُحفظ في هذا المتصفح على هذا الجهاز فقط (localStorage). لا يُرفع شيء.', notes_ph:'اكتب تذكيرًا…',
+  notes_saved:'تم الحفظ', notes_clear:'مسح الملاحظات', notes_confirm:'اضغط مرة أخرى للتأكيد', notes_cleared:'تم مسح الملاحظات',
+  foot:'أوقات الصلاة في هذه الصفحة قيم فلكية محسوبة للإحداثيات المذكورة، وليست أوقات الجماعة الرسمية. التاريخ الهجري جدولي مع تعديل يدوي لرؤية الهلال. لم تُذكر هنا سنة البناء أو السعة أو الإمام أو التبرعات لأنها غير موثّقة.'
+},
+sa: {
+  skip:'विषयवस्तुं गच्छतु', name:'जामा-मस्जिदः, रानी-सकरपुरा', nav_prayer:'प्रार्थनासमयाः', nav_cal:'कालगणनाः', nav_loc:'स्थानं किब्ला च', nav_notes:'टिप्पण्यः',
+  lang:'भाषा', menu:'सूची', print:'मुद्रणम्',
+  hero_kicker:'मस्जिद-मोहल्ला · रानी-सकरपुरा · बिहारम्',
+  hero_sub:'समाजाय प्रार्थनासमयाः, कालगणनाः, मार्गदर्शनं किब्लादिशा च — आकाशात् एव पठिताः।',
+  cta_times:'प्रार्थनासमयान् पश्यतु', cta_dir:'मार्गं पश्यतु', ist_label:'भारतीयमानकसमयः · UTC+05:30',
+  ast_aria:'मस्जिदस्य अक्षांशाय कार्यक्षमं सुवर्णमयं यन्त्रम् (अस्त्रलाब्)',
+  ast_cap:'{lat} कृते गणितं कार्यक्षमं यन्त्रम्: नक्षत्रपटलं (रीटे) आकाशेन सह भ्रमति, शलाका सूर्यम् अनुसरति। उत्तराभिमुखस्य पूर्वदिक् दक्षिणहस्तदिशि भवति। फ़ज्र, सूर्योदयः, अस्र, मग़रिब, इशा च उन्नतिरेखारूपेण दर्शिताः। नक्षत्रस्थानानि J2000।',
+  sun_card:'सूर्यः · साम्प्रतम्', solar_time:'स्पष्टसूर्यसमयः', lst:'स्थानीय-नाक्षत्रसमयः', eqt:'समयसमीकरणम्', sun_alt:'उन्नतिः', sun_az:'दिगंशः (उत्तरतः)', sun_dec:'क्रान्तिः', sun_lon:'भोगांशः (क्रान्तिवृत्ते)',
+  next:'अग्रिमा प्रार्थना', countdown_in:'अवशिष्टः समयः', for_today:'सजीवा अवरोहगणना अद्यतनदिनाय एव उपलभ्यते।', go_today:'अद्य गच्छतु', tomorrow:'श्वः',
+  pt_title:'प्रार्थनासमयाः',
+  pt_note:'एते समयाः {c} स्थानाय खगोलीयगणनया निर्धारिताः — एते मस्जिदस्य अधिकृताः जमाअत-समयाः न सन्ति। जमाअत-समयं कृपया मस्जिद-समितेः पृच्छतु।',
+  date:'दिनाङ्कः', today:'अद्य', asr_label:'अस्र-पद्धतिः', asr_hanafi:'हनफ़ी (2×)', asr_std:'मानकम् (1×)', mag_label:'मग़रिब-समायोजनम्', min:'मि.',
+  method_label:'फ़ज्र / इशा-कोणौ', m_karachi:'कराची · 18° / 18°', m_mwl:'मुस्लिम-वर्ल्ड-लीग · 18° / 17°', m_egypt:'मिस्र · 19.5° / 17.5°', m_isna:'ISNA · 15° / 15°',
+  fajr:'फ़ज्र', sunrise:'सूर्योदयः', dhuhr:'ज़ुहर', jumuah:'जुमा', asr:'अस्र', maghrib:'मग़रिब', isha:'इशा',
+  friday:'शुक्रवासरः: जुमा-प्रार्थना ज़ुहर-समये क्रियते; जमाअत-समयं मस्जिदः निर्धारयति।',
+  cal_title:'कालगणनाः', greg:'ग्रेगोरियन्', hijri:'चान्द्र-हिजरी', shamsi:'सौर-हिजरी (शम्सी)', jd:'ज्युलियन्-दिनाङ्कः', offset:'चन्द्रदर्शन-समायोजनम् (दिनानि)', ah:'हि.', sh:'सौ.हि.', after_mag:'मग़रिब-अनन्तरम् · अग्रिमं हिजरी-दिनं प्रारब्धम्',
+  hijri_note:'हिजरी-दिनाङ्कः गणितीयः (सारणी-आधारितः); मासस्य वास्तविकारम्भः स्थानीय-चन्द्रदर्शनाधीनः, अतः आवश्यके समायोजनं परिवर्तयतु। हिजरी-दिनं सूर्यास्तात् (मग़रिब) आरभते।',
+  jd_note:'ज्युलियन्-दिनाङ्कः 12:00 UTC तः गण्यते; चितस्य दिनाङ्कस्य वर्तमान-IST-समयस्य च कृते दर्शितः।',
+  clock_note:'दिनाङ्कः समयश्च भवतः उपकरणस्य घटिकातः (IST-रूपेण) गृह्येते। शुद्ध्यर्थं स्वचालितसमयं सक्रियं रक्षतु।',
+  loc_title:'स्थानं किब्ला च', address:'पता', pluscode:'प्लस-कोड्', coords:'निर्देशाङ्काः', dms:'अंश · कला · विकला', tz:'समयक्षेत्रम्',
+  copy:'प्रतिलिपि', copied:'प्रतिलिपितम्', copy_fail:'प्रतिलिपिः न जाता — कृपया पाठं चित्वा प्रतिलिपिं कुरुत।', open_maps:'Google Maps मध्ये उद्घाटयतु',
+  street:'मार्गाः', sat:'उपग्रहः', terr:'भूस्वरूपम्', map_aria:'मस्जिदस्थानस्य मानचित्रम्',
+  qibla_title:'किब्ला', bearing:'सत्य-उत्तरतः दिक्कोणः', distance:'काबापर्यन्तं दूरता', show_q:'किब्ला-रेखां दर्शयतु', hide_q:'किब्ला-रेखां गोपयतु',
+  qibla_note:'उपरि दत्तनिर्देशाङ्कात् काबापर्यन्तं (21.4225° उत्तर, 39.8262° पूर्व) महावृत्तस्य दिक्। स्थले दिक्सूचिना परीक्षतु; चुम्बकीय-विचलनं प्रयोज्यम्।',
+  map_fail:'सक्रियं मानचित्रं आरोपयितुं न शक्तम्।',
+  notes_title:'मम टिप्पण्यः', notes_hint:'केवलम् अस्मिन् उपकरणे ब्राउज़रे सुरक्ष्यन्ते (localStorage)। किमपि न आरोप्यते।', notes_ph:'अत्र स्मरणं लिखतु…',
+  notes_saved:'सुरक्षितम्', notes_clear:'टिप्पणीः मार्जयतु', notes_confirm:'निश्चयाय पुनः स्पृशतु', notes_cleared:'टिप्पण्यः मार्जिताः',
+  foot:'अस्मिन् पृष्ठे प्रार्थनासमयाः दत्तनिर्देशाङ्कार्थं गणिताः खगोलीयमानाः, अधिकृताः जमाअत-समयाः न। हिजरी-दिनाङ्कः सारणीगणितः हस्तकृत-चन्द्रदर्शनसमायोजनेन सह। निर्माणवर्षं, क्षमता, इमामः दानविवरणं वा न दत्तम्, यतः तानि प्रमाणितानि न सन्ति।'
+}};
+
+const MONTHS = {
+  hijri: {
+    en:['Muharram','Safar','Rabiʿ al-awwal','Rabiʿ al-thani','Jumada al-ula','Jumada al-akhira','Rajab','Shaʿban','Ramadan','Shawwal','Dhu al-Qaʿdah','Dhu al-Hijjah'],
+    ar:['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'],
+    ur:['محرم','صفر','ربیع الاول','ربیع الثانی','جمادی الاول','جمادی الثانی','رجب','شعبان','رمضان','شوال','ذیقعدہ','ذوالحجہ'],
+    hi:['मुहर्रम','सफ़र','रबीउल अव्वल','रबीउस सानी','जमादिउल अव्वल','जमादिउस सानी','रजब','शाबान','रमज़ान','शव्वाल','ज़ुल-क़ादा','ज़ुल-हिज्जा']
+  },
+  shamsi: {
+    en:['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand'],
+    ar:['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],
+    hi:['फ़रवरदीन','उर्दीबहिश्त','ख़ुर्दाद','तीर','मुर्दाद','शहरीवर','मेहर','आबान','आज़र','दी','बहमन','इस्फ़ंद']
+  }
+};
+const SA_WEEK = ['रविवासरः','सोमवासरः','मङ्गलवासरः','बुधवासरः','गुरुवासरः','शुक्रवासरः','शनिवासरः'];
+const CARDINALS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const SIGN_ABBR = ['ARI','TAU','GEM','CNC','LEO','VIR','LIB','SCO','SGR','CAP','AQR','PSC'];
+/* name, right ascension (hours, J2000), declination (degrees, J2000) */
+const STARS = [
+  ['Aldebaran',4.599,16.509],['Rigel',5.242,-8.202],['Betelgeuse',5.919,7.407],['Capella',5.278,45.998],
+  ['Sirius',6.752,-16.716],['Procyon',7.655,5.225],['Pollux',7.755,28.026],['Alphard',9.459,-8.659],
+  ['Regulus',10.139,11.967],['Spica',13.420,-11.161],['Arcturus',14.261,19.182],['Vega',18.616,38.784],
+  ['Altair',19.846,8.868],['Deneb',20.691,45.280],['Alpheratz',0.140,29.091],['Hamal',2.120,23.463]
+];
+
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const rad = (x) => x * Math.PI / 180;
+const deg = (x) => x * 180 / Math.PI;
+const mod = (a, n) => ((a % n) + n) % n;
+const pad2 = (n) => String(n).padStart(2, '0');
+const store = {
+  get(k, f) { try { const v = localStorage.getItem('jmrs.' + k); return v === null ? f : v; } catch { return f; } },
+  set(k, v) { try { localStorage.setItem('jmrs.' + k, v); } catch { /* storage unavailable */ } }
+};
+
+const state = {
+  lang: store.get('lang', 'en'),
+  asr: Number(store.get('asr', '2')) === 1 ? 1 : 2,
+  mag: [-5, 0, 5].includes(Number(store.get('mag', '0'))) ? Number(store.get('mag', '0')) : 0,
+  method: METHODS[store.get('method', 'karachi')] ? store.get('method', 'karachi') : 'karachi',
+  moon: Math.max(-2, Math.min(2, Number(store.get('moon', '0')) || 0)),
+  follow: true, sel: null, times: null, tomorrowFajr: NaN, key: '', qOn: false, isFri: false, after: false
+};
+if (!I18N[state.lang]) state.lang = 'en';
+const t = (k) => {
+  const s = (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
+  return s.replace(/\{c\}/g, COORD).replace(/\{lat\}/g, LATTXT);
+};
+
+function istNow() {
+  const d = new Date(Date.now() + TZ_MIN * 60000);
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds() };
+}
+const iso = (o) => `${o.y}-${pad2(o.m)}-${pad2(o.d)}`;
+const addDay = (y, m, d, n) => { const x = new Date(Date.UTC(y, m - 1, d + n)); return { y: x.getUTCFullYear(), m: x.getUTCMonth() + 1, d: x.getUTCDate() }; };
+const hms = (sec) => {
+  if (!Number.isFinite(sec)) return '--:--:--';
+  const s = mod(Math.round(sec), 86400);
+  return `${pad2(Math.floor(s / 3600))}:${pad2(Math.floor((s % 3600) / 60))}:${pad2(s % 60)}`;
+};
+const fmtDMS = (a, h, w) => `${String(a[0]).padStart(w, '0')}° ${pad2(a[1])}′ ${a[2].toFixed(2).padStart(5, '0')}″ ${h}`;
+
+/* ================= astronomy ================= */
+function solarPos(jd) { // NOAA / Meeus low-precision solar position
+  const T = (jd - 2451545) / 36525;
+  const L0 = mod(280.46646 + T * (36000.76983 + T * 0.0003032), 360);
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const Mr = rad(M);
+  const C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * Mr) * (0.019993 - 0.000101 * T) + Math.sin(3 * Mr) * 0.000289;
+  const omega = 125.04 - 1934.136 * T;
+  const lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(rad(omega));
+  const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+  const eps = eps0 + 0.00256 * Math.cos(rad(omega));
+  const decl = deg(Math.asin(Math.sin(rad(eps)) * Math.sin(rad(lambda))));
+  const y = Math.tan(rad(eps / 2)) ** 2, L0r = rad(L0);
+  const eqt = 4 * deg(y * Math.sin(2 * L0r) - 2 * e * Math.sin(Mr) + 4 * e * y * Math.sin(Mr) * Math.cos(2 * L0r) - 0.5 * y * y * Math.sin(4 * L0r) - 1.25 * e * e * Math.sin(2 * Mr));
+  return { decl, eqt, lambda: mod(lambda, 360), eps };
+}
+
+function calcDay(y, m, d, o) { // returns seconds-of-day in IST
+  const jd0 = Date.UTC(y, m - 1, d) / 86400000 + 2440587.5;
+  const lat = SITE.lat, lon = SITE.lon;
+  const sinLat = Math.sin(rad(lat)), cosLat = Math.cos(rad(lat));
+  let noon = 720 - 4 * lon;
+  for (let i = 0; i < 3; i++) noon = 720 - 4 * lon - solarPos(jd0 + noon / 1440).eqt;
+  const event = (altOf, sign) => {
+    let tm = noon;
+    for (let i = 0; i < 4; i++) {
+      const p = solarPos(jd0 + tm / 1440);
+      const c = (Math.sin(rad(altOf(p.decl))) - sinLat * Math.sin(rad(p.decl))) / (cosLat * Math.cos(rad(p.decl)));
+      if (c < -1 || c > 1) return NaN;
+      tm = 720 - 4 * lon - p.eqt + sign * 4 * deg(Math.acos(c));
+    }
+    return tm;
+  };
+  const sec = (tm) => Number.isFinite(tm) ? Math.round((tm + TZ_MIN) * 60) : NaN;
+  const asrAlt = (decl) => deg(Math.atan(1 / (o.asr + Math.tan(rad(Math.abs(lat - decl))))));
+  return {
+    fajr: sec(event(() => -o.fajr, -1)),
+    sunrise: sec(event(() => -0.833, -1)),
+    dhuhr: sec(noon),
+    asr: sec(event(asrAlt, 1)),
+    maghrib: sec(event(() => -0.833, 1)) + o.mag * 60,
+    isha: sec(event(() => -o.isha, 1))
+  };
+}
+
+const jdnCivil = (y, m, d) => Date.UTC(y, m - 1, d) / 86400000 + 2440588;
+function hijriFromJDN(jdn) { // tabular (Kuwaiti) algorithm
+  let l = jdn - 1948440 + 10632;
+  const n = Math.floor((l - 1) / 10631);
+  l = l - 10631 * n + 354;
+  const j = Math.floor((10985 - l) / 5316) * Math.floor((50 * l) / 17719) + Math.floor(l / 5670) * Math.floor((43 * l) / 15238);
+  l = l - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+  const m = Math.floor((24 * l) / 709);
+  return { y: 30 * n + j - 30, m, d: l - Math.floor((709 * m) / 24) };
+}
+function shamsiFromGreg(y, m, d) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', { timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric' })
+      .formatToParts(new Date(Date.UTC(y, m - 1, d, 12)));
+    const g = (ty) => { const p = parts.find((x) => x.type === ty); return p ? Number(p.value) : NaN; };
+    const yr = Number.isFinite(g('year')) ? g('year') : g('relatedYear');
+    return Number.isFinite(yr) ? { y: yr, m: g('month'), d: g('day') } : null;
+  } catch { return null; }
+}
+function fmtGreg(y, m, d) {
+  const dt = new Date(Date.UTC(y, m - 1, d, 12));
+  const base = { en: 'en-IN', hi: 'hi-IN', ur: 'ur-IN', ar: 'ar', sa: 'hi-IN' }[state.lang];
+  try {
+    const parts = new Intl.DateTimeFormat(base + '-u-ca-gregory-nu-latn', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(dt);
+    return parts.map((p) => (p.type === 'weekday' && state.lang === 'sa') ? SA_WEEK[dt.getUTCDay()] : p.value).join('');
+  } catch { return `${pad2(d)}/${pad2(m)}/${y}`; }
+}
+
+/* qibla */
+function qibla() {
+  const p1 = rad(SITE.lat), p2 = rad(KAABA.lat), dl = rad(KAABA.lon - SITE.lon);
+  const brg = mod(deg(Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl))), 360);
+  const a = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  return { bearing: brg, km: 2 * 6371.0088 * Math.asin(Math.sqrt(a)) };
+}
+function greatCircle(lat1, lon1, lat2, lon2, n) {
+  const f1 = rad(lat1), l1 = rad(lon1), f2 = rad(lat2), l2 = rad(lon2);
+  const dd = 2 * Math.asin(Math.sqrt(Math.sin((f2 - f1) / 2) ** 2 + Math.cos(f1) * Math.cos(f2) * Math.sin((l2 - l1) / 2) ** 2));
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const f = i / n, A = Math.sin((1 - f) * dd) / Math.sin(dd), B = Math.sin(f * dd) / Math.sin(dd);
+    const x = A * Math.cos(f1) * Math.cos(l1) + B * Math.cos(f2) * Math.cos(l2);
+    const y = A * Math.cos(f1) * Math.sin(l1) + B * Math.cos(f2) * Math.sin(l2);
+    const z = A * Math.sin(f1) + B * Math.sin(f2);
+    pts.push([deg(Math.atan2(z, Math.hypot(x, y))), deg(Math.atan2(y, x))]);
+  }
+  return pts;
+}
+const Q = qibla();
+
+/* ================= the astrolabe ================= */
+/* Stereographic projection from the south celestial pole onto the equatorial plane (a northern astrolabe),
+   engraved for the masjid latitude. Up = south meridian; the sky turns counter-clockwise; East is on the right. */
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const EPS0 = 23.4393, TR = 350, LIM = 6 * TR;
+const K = TR / Math.tan(rad(45 + EPS0 / 2));
+const rho = (dec) => K * Math.tan(rad((90 - dec) / 2));
+const eqToPlate = (dec, H) => { const r = rho(dec); return [-r * Math.sin(rad(H)), -r * Math.cos(rad(H))]; };
+const reteXY = (ra, dec) => { const r = rho(dec); return [r * Math.sin(rad(ra)), -r * Math.cos(rad(ra))]; };
+function altaz(a, As) { // altitude, azimuth from south (westward +) → declination, hour angle
+  const ar = rad(a), Ar = rad(As), ph = rad(SITE.lat);
+  const xh = Math.cos(ar) * Math.cos(Ar), yh = Math.cos(ar) * Math.sin(Ar), zh = Math.sin(ar);
+  const X = xh * Math.sin(ph) + zh * Math.cos(ph);
+  const Z = -xh * Math.cos(ph) + zh * Math.sin(ph);
+  return [deg(Math.asin(Math.max(-1, Math.min(1, Z)))), deg(Math.atan2(yh, X))];
+}
+const plateAltAz = (a, As) => { const r = altaz(a, As); return eqToPlate(r[0], r[1]); };
+function pathD(pts) {
+  let d = '', pen = false;
+  for (const p of pts) {
+    if (!p || !Number.isFinite(p[0]) || !Number.isFinite(p[1]) || Math.hypot(p[0], p[1]) > LIM) { pen = false; continue; }
+    d += (pen ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    pen = true;
+  }
+  return d;
+}
+const polar = (r, a) => [r * Math.sin(rad(a)), -r * Math.cos(rad(a))];
+const f1 = (n) => n.toFixed(1);
+
+let reteG, ruleG, sunG, dynG, labD;
+const starLabs = [];
+const astro = { H: 0, LST: 0 };
+let introExtra = 0;
+
+function buildThrone(g) {
+  sv('circle', { cx: 0, cy: -540, r: 26, fill: 'none', stroke: 'url(#gGold)', 'stroke-width': 13 }, g);
+  sv('circle', { cx: 0, cy: -540, r: 32.5, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.2 }, g);
+  sv('circle', { cx: 0, cy: -540, r: 19.5, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.2 }, g);
+  sv('path', { d: 'M-76 -424 C-76 -462 -52 -476 -40 -514 L40 -514 C52 -476 76 -462 76 -424 Z', fill: 'url(#gGold)', stroke: '#5a3f12', 'stroke-width': 2 }, g);
+  sv('path', { d: 'M-52 -430 C-52 -456 -36 -466 -28 -492 M52 -430 C52 -456 36 -466 28 -492', fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.4 }, g);
+  sv('circle', { cx: 0, cy: -468, r: 19, fill: '#063b2e', stroke: '#5a3f12', 'stroke-width': 2 }, g);
+  sv('circle', { cx: 0, cy: -468, r: 12, fill: 'none', stroke: '#e9c46a', 'stroke-width': 1.5 }, g);
+}
+
+function buildMater(g) {
+  sv('circle', { r: 440, fill: 'url(#gGold)', stroke: '#5a3f12', 'stroke-width': 2.5 }, g);
+  sv('circle', { r: 440, fill: 'url(#gGoldR)' }, g);
+  sv('circle', { r: 436, fill: 'none', stroke: '#fff4c4', 'stroke-width': 1.6, opacity: .8 }, g);
+  sv('circle', { r: 432, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1 }, g);
+  sv('circle', { r: 388, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.6 }, g);
+  let dMinor = '', dMid = '', dMajor = '';
+  for (let a = 0; a < 360; a++) {
+    const len = a % 15 === 0 ? 20 : a % 5 === 0 ? 12 : 6;
+    const p1 = polar(432, a), p2 = polar(432 - len, a);
+    const seg = `M${f1(p1[0])} ${f1(p1[1])}L${f1(p2[0])} ${f1(p2[1])}`;
+    if (len === 20) dMajor += seg; else if (len === 12) dMid += seg; else dMinor += seg;
+  }
+  sv('path', { d: dMinor, stroke: '#5a3f12', 'stroke-width': .8, fill: 'none' }, g);
+  sv('path', { d: dMid, stroke: '#5a3f12', 'stroke-width': 1.2, fill: 'none' }, g);
+  sv('path', { d: dMajor, stroke: '#4a330d', 'stroke-width': 1.8, fill: 'none' }, g);
+  for (let T = 0; T < 24; T++) { // apparent solar time, noon at the top, hours run counter-clockwise
+    const gg = sv('g', { transform: `rotate(${(12 - T) * 15})` }, g);
+    const tx = sv('text', { x: 0, y: -398.5, 'text-anchor': 'middle', class: 'eng', 'font-size': 15, 'font-weight': 600 }, gg);
+    tx.textContent = String(T === 0 ? 24 : T);
+  }
+  sv('circle', { r: 386, fill: 'url(#gGoldD)', stroke: '#3c2a09', 'stroke-width': 1.5 }, g);
+  sv('circle', { r: 378, fill: 'none', stroke: 'rgba(0,0,0,.35)', 'stroke-width': 4 }, g);
+  sv('circle', { r: 440, fill: 'url(#gSheen)', opacity: .5 }, g);
+}
+
+function buildPlate(parent) {
+  const g = sv('g', { 'clip-path': 'url(#cpT)' }, parent);
+  sv('circle', { r: TR, fill: 'url(#gPlate)' }, g);
+  const hor = [];
+  for (let A = 0; A < 360; A += 2) hor.push(plateAltAz(0, A));
+  sv('path', { d: pathD(hor) + 'Z', fill: 'url(#gSky)' }, g);
+  const lines = sv('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+
+  const gAz = sv('g', { stroke: '#e4d8b8', 'stroke-width': .8, opacity: .26 }, lines);
+  for (let A = 0; A < 360; A += 10) {
+    const pts = [];
+    for (let a = 0; a <= 90; a += 3) pts.push(plateAltAz(a, A));
+    sv('path', { d: pathD(pts) }, gAz);
+  }
+  const gAl = sv('g', { stroke: '#e4d8b8', 'stroke-width': .8, opacity: .5 }, lines);
+  for (let a = 5; a <= 85; a += 5) {
+    const pts = [];
+    for (let A = 0; A <= 360; A += 2) pts.push(plateAltAz(a, A));
+    const p = sv('path', { d: pathD(pts) }, gAl);
+    if (a % 10 === 0) p.setAttribute('stroke-width', 1.3);
+  }
+  const gUh = sv('g', { stroke: '#cfc095', 'stroke-width': .9, 'stroke-dasharray': '3 4', opacity: .55 }, lines);
+  for (let n = 1; n <= 11; n++) { // unequal (temporal) hours
+    if (n === 6) continue;
+    const pts = [];
+    for (let d = -EPS0; d <= EPS0 + 1e-9; d += 1) {
+      const H0 = deg(Math.acos(-Math.tan(rad(SITE.lat)) * Math.tan(rad(d))));
+      pts.push(eqToPlate(d, -H0 + n * H0 / 6));
+    }
+    sv('path', { d: pathD(pts) }, gUh);
+  }
+  [[K, 1.5, .85], [rho(EPS0), 1, .55], [TR, 1.8, .95]].forEach((c) => sv('circle', { r: c[0], fill: 'none', stroke: '#e4d8b8', 'stroke-width': c[1], opacity: c[2] }, lines));
+  sv('path', { d: `M0 ${-TR}L0 ${TR}M${-TR} 0L${TR} 0`, stroke: '#e9c46a', 'stroke-width': 1.1, opacity: .75 }, lines);
+  const sr = [];
+  for (let A = 0; A <= 360; A += 2) sr.push(plateAltAz(-0.833, A));
+  sv('path', { d: pathD(sr), stroke: '#9fe3c6', 'stroke-width': 1.1, 'stroke-dasharray': '2 3', opacity: .9 }, lines);
+  sv('path', { d: pathD(hor) + 'Z', stroke: '#e9c46a', 'stroke-width': 2.6 }, lines);
+
+  const As = Q.bearing - 180, qp = []; // Qibla azimuth line
+  for (let a = 0; a <= 90; a += 2) qp.push(plateAltAz(a, As));
+  sv('path', { d: pathD(qp), stroke: '#e4d8b8', 'stroke-width': 5, opacity: .5 }, lines);
+  sv('path', { d: pathD(qp), stroke: '#8c2b41', 'stroke-width': 2.4 }, lines);
+
+  dynG = sv('g', { fill: 'none', 'stroke-linecap': 'round' }, g);
+
+  const cart = sv('g', { transform: 'translate(0 318)' }, g);
+  sv('rect', { x: -88, y: -12, width: 176, height: 24, rx: 12, fill: '#04261e', 'fill-opacity': .88, stroke: '#cfc095', 'stroke-width': 1 }, cart);
+  const ct = sv('text', { x: 0, y: 4, 'text-anchor': 'middle', fill: '#f1ead6', 'font-size': 11.5, 'font-family': "'Inter',sans-serif" }, cart);
+  ct.textContent = `φ ${SITE.lat.toFixed(4)}° N · λ ${SITE.lon.toFixed(4)}° E`;
+}
+
+function buildRete(g) {
+  const RW = 24;
+  sv('circle', { r: TR + RW / 2, fill: 'none', stroke: 'url(#gGold)', 'stroke-width': RW }, g);
+  sv('circle', { r: TR, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.4 }, g);
+  sv('circle', { r: TR + RW, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.4 }, g);
+  let tk = '';
+  for (let a = 0; a < 360; a += 5) {
+    const p1 = polar(TR + RW, a), p2 = polar(TR + RW - (a % 15 === 0 ? 9 : 4), a);
+    tk += `M${f1(p1[0])} ${f1(p1[1])}L${f1(p2[0])} ${f1(p2[1])}`;
+  }
+  sv('path', { d: tk, stroke: '#5a3f12', 'stroke-width': 1, fill: 'none' }, g);
+  for (let a = 0; a < 360; a += 15) { // right ascension in hours
+    const gg = sv('g', { transform: `rotate(${a})` }, g);
+    sv('text', { x: 0, y: -(TR + 10) + 3.4, 'text-anchor': 'middle', class: 'eng', 'font-size': 9.5, 'font-weight': 600 }, gg).textContent = String(a / 15);
+  }
+
+  const x1 = rho(EPS0), x2 = -TR, ex = (x1 + x2) / 2, er = (x1 - x2) / 2;
+  const eclPt = (l) => {
+    const lr = rad(l);
+    const dec = deg(Math.asin(Math.sin(rad(EPS0)) * Math.sin(lr)));
+    const ra = deg(Math.atan2(Math.cos(rad(EPS0)) * Math.sin(lr), Math.cos(lr)));
+    return reteXY(ra, dec);
+  };
+  sv('rect', { x: x2, y: -4.5, width: x1 - x2, height: 9, fill: 'url(#gGold)', stroke: '#5a3f12', 'stroke-width': 1 }, g);
+  sv('circle', { cx: ex, cy: 0, r: er, fill: 'none', stroke: 'url(#gGold)', 'stroke-width': 30 }, g);
+  sv('circle', { cx: ex, cy: 0, r: er + 15, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.3 }, g);
+  sv('circle', { cx: ex, cy: 0, r: er - 15, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.3 }, g);
+  let ed = '';
+  for (let l = 0; l < 360; l += 5) {
+    const P = eclPt(l), nx = (P[0] - ex) / er, ny = P[1] / er;
+    const inner = l % 30 === 0 ? -15 : l % 10 === 0 ? 8 : 11;
+    const a = [P[0] + nx * 15, P[1] + ny * 15], b = [P[0] + nx * inner, P[1] + ny * inner];
+    ed += `M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`;
+  }
+  sv('path', { d: ed, stroke: '#5a3f12', 'stroke-width': 1.2, fill: 'none' }, g);
+  for (let i = 0; i < 12; i++) {
+    const P = eclPt(i * 30 + 15), nx = (P[0] - ex) / er, ny = P[1] / er;
+    const th = deg(Math.atan2(nx, -ny));
+    const tg = sv('g', { transform: `translate(${f1(P[0])} ${f1(P[1])}) rotate(${th.toFixed(1)})` }, g);
+    sv('text', { x: 0, y: 3.8, 'text-anchor': 'middle', class: 'eng', 'font-size': 11.5, 'font-weight': 700 }, tg).textContent = SIGN_ABBR[i];
+  }
+  
+  STARS.forEach((s) => {
+    const P = reteXY(s[1] * 15, s[2]);
+    const dx = P[0] - ex, dy = P[1], dist = Math.hypot(dx, dy);
+    if (Math.abs(dist - er) > 12) {
+      const T = [ex + dx / dist * er, dy / dist * er];
+      sv('line', { x1: P[0], y1: P[1], x2: T[0], y2: T[1], stroke: '#5a3f12', 'stroke-width': 4.2, 'stroke-linecap': 'round' }, g);
+      sv('line', { x1: P[0], y1: P[1], x2: T[0], y2: T[1], stroke: '#e2b44f', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
+    }
+    sv('circle', { cx: P[0], cy: P[1], r: 4.8, fill: '#f7e3a1', stroke: '#5a3f12', 'stroke-width': 1.3 }, g);
+    const lab = sv('g', {}, g);
+    sv('text', { x: 8, y: 3.8, class: 'slab' }, lab).textContent = s[0];
+    starLabs.push({ el: lab, x: P[0].toFixed(2), y: P[1].toFixed(2) });
+  });
+
+  sv('circle', { r: 17, fill: 'none', stroke: 'url(#gGold)', 'stroke-width': 8 }, g);
+  sv('circle', { r: 21, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.1 }, g);
+  sv('circle', { r: 13, fill: 'none', stroke: '#5a3f12', 'stroke-width': 1.1 }, g);
+
+  sunG = sv('g', {}, g);
+  let rays = '';
+  for (let i = 0; i < 12; i++) {
+    const p1 = polar(14, i * 30), p2 = polar(i % 3 === 0 ? 24 : 19, i * 30);
+    rays += `M${f1(p1[0])} ${f1(p1[1])}L${f1(p2[0])} ${f1(p2[1])}`;
+  }
+  sv('path', { d: rays, stroke: '#f1ead6', 'stroke-width': 2, 'stroke-linecap': 'round', fill: 'none' }, sunG);
+  sv('circle', { r: 11, fill: '#681b2d', stroke: '#f1ead6', 'stroke-width': 2.6 }, sunG);
+  sv('circle', { r: 3.6, fill: '#e4d8b8' }, sunG);
+}
+
+function buildRule(g) {
+  sv('rect', { x: -4.5, y: -428, width: 9, height: 408, rx: 3, fill: 'url(#gGold)', stroke: '#5a3f12', 'stroke-width': 1.3 }, g);
+  sv('path', { d: 'M0 -434 L8 -416 L0 -396 L-8 -416 Z', fill: '#681b2d', stroke: '#f1ead6', 'stroke-width': 1.6 }, g);
+}
+
+function buildStaticLabels(g) {
+  for (let a = 10; a <= 80; a += 10) {
+    const p = plateAltAz(a, 180);
+    sv('text', { x: p[0] + 8, y: p[1] + 3, class: 'alab s' }, g).textContent = a + '°';
+  }
+  const n = plateAltAz(0, 180), e = plateAltAz(0, -90), w = plateAltAz(0, 90), z = plateAltAz(90, 0);
+  sv('text', { x: n[0], y: n[1] + 18, 'text-anchor': 'middle', class: 'alab s' }, g).textContent = 'N';
+  sv('text', { x: e[0] + 14, y: e[1] + 4, 'text-anchor': 'middle', class: 'alab s' }, g).textContent = 'E';
+  sv('text', { x: w[0] - 14, y: w[1] + 4, 'text-anchor': 'middle', class: 'alab s' }, g).textContent = 'W';
+  sv('circle', { cx: z[0], cy: z[1], r: 3, fill: '#e9c46a' }, g);
+  sv('text', { x: z[0] + 7, y: z[1] - 5, class: 'alab s' }, g).textContent = 'Z';
+}
+
+function buildAstro() {
+  buildThrone($('#a-throne'));
+  buildMater($('#a-mater'));
+  buildPlate($('#a-plate'));
+  reteG = $('#a-rete'); ruleG = $('#a-rule');
+  buildRete(reteG);
+  buildRule(ruleG);
+  const labels = $('#a-labels');
+  labD = sv('g', {}, labels);
+  buildStaticLabels(labels);
+  const pin = $('#a-pin');
+  sv('circle', { r: 15, fill: 'url(#gGold)', stroke: '#5a3f12', 'stroke-width': 1.8 }, pin);
+  sv('circle', { r: 6, fill: '#5a3f12' }, pin);
+  sv('circle', { r: 2.3, fill: '#f7e3a1' }, pin);
+  if (REDUCED) $$('#astro animateTransform').forEach((a) => a.remove());
+}
+
+/* lines and labels that depend on the date, calculation method, Asr rule and language */
+function buildDynamic() {
+  if (!dynG) return;
+  const { y, m, d } = state.sel;
+  const jd0 = Date.UTC(y, m - 1, d) / 86400000 + 2440587.5;
+  const dec = solarPos(jd0 + (720 - 4 * SITE.lon) / 1440).decl;
+  const mm = METHODS[state.method];
+  dynG.replaceChildren(); labD.replaceChildren();
+  const ring = (a) => { const p = []; for (let A = 0; A <= 360; A += 2) p.push(plateAltAz(a, A)); return pathD(p); };
+  sv('circle', { r: rho(dec), stroke: '#9fe3c6', 'stroke-width': 1.6, 'stroke-dasharray': '7 6', opacity: .9 }, dynG);
+  const asrA = deg(Math.atan(1 / (state.asr + Math.tan(rad(Math.abs(SITE.lat - dec))))));
+  sv('path', { d: ring(-mm.fajr), stroke: '#9fe3c6', 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }, dynG);
+  if (mm.isha !== mm.fajr) sv('path', { d: ring(-mm.isha), stroke: '#9fe3c6', 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }, dynG);
+  sv('path', { d: ring(asrA), stroke: '#f1ead6', 'stroke-width': 1.7 }, dynG);
+
+  const put = (key, alt, As, dy) => {
+    const p = plateAltAz(alt, As), east = As < 0;
+    sv('text', { x: p[0] + (east ? -7 : 7), y: p[1] + dy, 'text-anchor': east ? 'end' : 'start', class: 'alab' }, labD).textContent = t(key);
+  };
+  put('fajr', -mm.fajr, -90, 5);
+  put('sunrise', -0.833, -90, -8);
+  put('asr', asrA, 90, 5);
+  put('maghrib', -0.833, 90, -8);
+  put('isha', -mm.isha, 90, 5);
+  sv('text', { x: 8, y: -TR + 30, class: 'alab' }, labD).textContent = t('dhuhr');
+  const qp = plateAltAz(42, Q.bearing - 180);
+  sv('text', { x: qp[0] + 8, y: qp[1] + 5, class: 'alab' }, labD).textContent = t('qibla_title');
+}
+
+function applyAstro() {
+  const L = astro.LST + introExtra, H = astro.H + introExtra;
+  reteG.setAttribute('transform', `rotate(${(-L).toFixed(3)})`);
+  ruleG.setAttribute('transform', `rotate(${(-H).toFixed(3)})`);
+  for (const s of starLabs) s.el.setAttribute('transform', `translate(${s.x} ${s.y}) rotate(${L.toFixed(3)})`);
+}
+
+function updateAstro(ms) {
+  const jd = ms / 86400000 + 2440587.5;
+  const sp = solarPos(jd);
+  const lr = rad(sp.lambda), er = rad(sp.eps);
+  const ra = mod(deg(Math.atan2(Math.cos(er) * Math.sin(lr), Math.cos(lr))), 360);
+  const appMin = mod(ms / 60000, 1440) + 4 * SITE.lon + sp.eqt;
+  const H = mod(appMin, 1440) / 4 - 180;
+  astro.H = H;
+  astro.LST = mod(H + ra, 360);
+  applyAstro();
+  const P = reteXY(ra, sp.decl);
+  sunG.setAttribute('transform', `translate(${P[0].toFixed(2)} ${P[1].toFixed(2)})`);
+
+  const Hr = rad(H), dr = rad(sp.decl), ph = rad(SITE.lat);
+  const X = Math.cos(dr) * Math.cos(Hr), Y = Math.cos(dr) * Math.sin(Hr), Z = Math.sin(dr);
+  const xh = X * Math.sin(ph) - Z * Math.cos(ph), yh = Y, zh = X * Math.cos(ph) + Z * Math.sin(ph);
+  const alt = deg(Math.asin(Math.max(-1, Math.min(1, zh))));
+  const az = mod(deg(Math.atan2(yh, xh)) + 180, 360);
+  els.sAlt.textContent = `${alt.toFixed(2)}°`;
+  els.sAz.textContent = `${az.toFixed(1)}° ${CARDINALS[Math.round(az / 22.5) % 16]}`;
+  els.sDec.textContent = `${sp.decl >= 0 ? '+' : '−'}${Math.abs(sp.decl).toFixed(3)}°`;
+  els.sLon.textContent = `${sp.lambda.toFixed(2)}° ${SIGNS[Math.floor(sp.lambda / 30) % 12]}`;
+  els.rSolar.textContent = hms(mod(appMin, 1440) * 60);
+  els.rLst.textContent = hms(astro.LST / 15 * 3600);
+  els.rEqt.textContent = `${sp.eqt >= 0 ? '+' : '−'}${Math.abs(sp.eqt).toFixed(2)} ${t('min')}`;
+}
+
+function playIntro() {
+  if (REDUCED) { introExtra = 0; return; }
+  const t0 = performance.now(), dur = 2800;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    introExtra = 720 * Math.pow(1 - p, 3);
+    applyAstro();
+    if (p < 1) requestAnimationFrame(step); else introExtra = 0;
+  };
+  introExtra = 720;
+  requestAnimationFrame(step);
+}
+
+function buildWatermark() {
+  const s = $('#wm');
+  const g = sv('g', { fill: 'none', stroke: '#6fd1ad' }, s);
+  [480, 440, 396, 300, 210].forEach((r, i) => sv('circle', { r, 'stroke-width': i % 2 ? 1 : 2.2 }, g));
+  let d = '';
+  for (let a = 0; a < 360; a += 2) {
+    const p1 = polar(480, a), p2 = polar(a % 10 === 0 ? 450 : 466, a);
+    d += `M${f1(p1[0])} ${f1(p1[1])}L${f1(p2[0])} ${f1(p2[1])}`;
+  }
+  sv('path', { d, 'stroke-width': 1.2 }, g);
+  [0, 45].forEach((o) => {
+    let sq = '';
+    for (let i = 0; i < 4; i++) { const p = polar(396, o + 45 + i * 90); sq += (i ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]); }
+    sv('path', { d: sq + 'Z', 'stroke-width': 1.6 }, g);
+  });
+  if (REDUCED) return;
+  let busy = false;
+  window.addEventListener('scroll', () => {
+    if (busy) return;
+    busy = true;
+    requestAnimationFrame(() => { s.style.transform = `rotate(${(window.scrollY * 0.04).toFixed(2)}deg)`; busy = false; });
+  }, { passive: true });
+}
+
+/* ================= i18n application ================= */
+function applyLang() {
+  const html = document.documentElement;
+  html.lang = state.lang;
+  html.dir = RTL.has(state.lang) ? 'rtl' : 'ltr';
+  $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach((el) => el.setAttribute('placeholder', t(el.dataset.i18nPh)));
+  $$('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  document.title = `${t('name')} — ${t('pt_title')}`;
+  $('#lang').value = state.lang;
+  updateQiblaButton();
+  updatePopup();
+  state.key = '';
+  tick(true);
+}
+
+/* ================= rendering ================= */
+const els = {};
+function renderHijri() {
+  const { y, m, d } = state.sel;
+  const hj = hijriFromJDN(jdnCivil(y, m, d) + state.moon + (state.after ? 1 : 0));
+  const hk = state.lang === 'sa' ? 'hi' : state.lang;
+  els.hijri.textContent = `${hj.d} ${MONTHS.hijri[hk][hj.m - 1]} ${hj.y} ${t('ah')}`;
+  els.hijriEve.textContent = state.after ? t('after_mag') : '';
+}
+
+function renderStatic() {
+  const { y, m, d } = state.sel;
+  const o = Object.assign({ asr: state.asr, mag: state.mag }, METHODS[state.method]);
+  state.times = calcDay(y, m, d, o);
+  const nx = addDay(y, m, d, 1);
+  state.tomorrowFajr = calcDay(nx.y, nx.m, nx.d, o).fajr;
+
+  const isFri = new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 5;
+  state.isFri = isFri;
+  const order = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  els.plist.replaceChildren(...order.map((k) => {
+    const li = document.createElement('li');
+    li.dataset.k = k;
+    li.className = 'tile' + (k === 'sunrise' ? ' muted' : '');
+    const n = document.createElement('span'); n.className = 'p-name'; n.textContent = t(k);
+    const tm = document.createElement('span'); tm.className = 'p-time num'; tm.textContent = hms(state.times[k]);
+    const tag = document.createElement('span'); tag.className = 'p-tag';
+    li.append(n, tm, tag);
+    return li;
+  }));
+  const mg = state.mag > 0 ? '+' + state.mag : state.mag < 0 ? '−' + Math.abs(state.mag) : '0';
+  const mm = METHODS[state.method];
+  els.basis.textContent = `${t('fajr')} ${mm.fajr}° · ${t('isha')} ${mm.isha}° · ${t('asr')} ×${state.asr} · ${t('maghrib')} ${mg} ${t('min')} · −0.833°`;
+  els.friday.hidden = !isFri;
+
+  els.greg.textContent = fmtGreg(y, m, d);
+  renderHijri();
+  const sh = shamsiFromGreg(y, m, d);
+  const sk = state.lang === 'sa' ? 'hi' : state.lang === 'ur' ? 'ar' : state.lang;
+  els.shamsi.textContent = sh ? `${sh.d} ${MONTHS.shamsi[sk][sh.m - 1]} ${sh.y} ${t('sh')}` : '—';
+  els.jdn.textContent = `JDN ${jdnCivil(y, m, d)}`;
+
+  $$('#seg-asr button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.asr) === state.asr)));
+  $$('#seg-mag button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.mag) === state.mag)));
+  $$('#seg-moon button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.moon) === state.moon)));
+  els.method.value = state.method;
+  if (els.date.value !== iso(state.sel)) els.date.value = iso(state.sel);
+  buildDynamic();
+}
+
+function renderLive(n) {
+  els.clock.textContent = `${pad2(n.h)}:${pad2(n.mi)}:${pad2(n.s)}`;
+  els.clockDate.textContent = fmtGreg(n.y, n.m, n.d);
+  const { y, m, d } = state.sel;
+  const ms = Date.UTC(y, m - 1, d, n.h, n.mi, n.s) - TZ_MIN * 60000;
+  els.jd.textContent = (ms / 86400000 + 2440587.5).toFixed(6);
+  updateAstro(ms);
+
+  const isToday = n.y === y && n.m === m && n.d === d;
+  els.nextOff.hidden = isToday;
+  els.cdBox.hidden = !isToday;
+  let next = null, after = false, prog = 0, nowS = 0;
+  if (isToday) {
+    nowS = n.h * 3600 + n.mi * 60 + n.s;
+    const idx = SEQ.findIndex((k) => state.times[k] > nowS);
+    let prv;
+    if (idx < 0) { next = { k: 'fajr', t: state.tomorrowFajr + 86400, tomorrow: true }; prv = state.times.isha; }
+    else { next = { k: SEQ[idx], t: state.times[SEQ[idx]], tomorrow: false }; prv = idx === 0 ? state.times.isha - 86400 : state.times[SEQ[idx - 1]]; }
+    prog = (nowS - prv) / (next.t - prv);
+    after = Number.isFinite(state.times.maghrib) && nowS >= state.times.maghrib;
+    els.nextName.textContent = t(next.k) + (next.tomorrow ? ` (${t('tomorrow')})` : '');
+    els.nextAt.textContent = hms(next.t);
+    els.countdown.textContent = hms(next.t - nowS);
+  } else {
+    els.nextName.textContent = '—';
+    els.nextAt.textContent = '--:--:--';
+  }
+  els.ring.style.setProperty('--p', (Math.max(0, Math.min(1, Number.isFinite(prog) ? prog : 0)) * 100).toFixed(2) + '%');
+  if (after !== state.after) { state.after = after; renderHijri(); }
+  $$('#plist li').forEach((li) => {
+    const k = li.dataset.k;
+    li.classList.toggle('is-past', isToday && state.times[k] <= nowS);
+    li.classList.toggle('is-next', !!next && next.k === k);
+    let tag = '';
+    if (k === 'dhuhr' && state.isFri) tag = t('jumuah');
+    if (next && next.tomorrow && next.k === k) tag = t('tomorrow');
+    li.lastChild.textContent = tag;
+  });
+}
+
+let timer = 0;
+function tick(forceStatic) {
+  clearTimeout(timer);
+  const n = istNow();
+  if (state.follow) state.sel = { y: n.y, m: n.m, d: n.d };
+  const key = [iso(state.sel), state.lang, state.asr, state.mag, state.method, state.moon].join('|');
+  if (forceStatic === true || key !== state.key) { state.key = key; renderStatic(); }
+  renderLive(n);
+  timer = setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+}
+
+/* ================= controls ================= */
+function bindControls() {
+  $('#lang').addEventListener('change', (e) => { state.lang = e.target.value; store.set('lang', state.lang); applyLang(); });
+  $('#seg-asr').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.asr = Number(b.dataset.asr); store.set('asr', state.asr); tick(); });
+  $('#seg-mag').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.mag = Number(b.dataset.mag); store.set('mag', state.mag); tick(); });
+  $('#seg-moon').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.moon = Number(b.dataset.moon); store.set('moon', state.moon); tick(); });
+  els.method.addEventListener('change', (e) => { state.method = e.target.value; store.set('method', state.method); tick(); });
+  els.date.addEventListener('change', () => {
+    const mt = /^(\d{4})-(\d{2})-(\d{2})$/.exec(els.date.value);
+    if (!mt) return;
+    const sel = { y: +mt[1], m: +mt[2], d: +mt[3] };
+    state.follow = iso(sel) === iso(istNow());
+    state.sel = sel; tick();
+  });
+  const goToday = () => { state.follow = true; tick(); };
+  $('#today-btn').addEventListener('click', goToday);
+  $('#go-today').addEventListener('click', goToday);
+  $('#print-btn').addEventListener('click', () => window.print());
+  const menuBtn = $('#menu-btn'), nav = $('#nav');
+  menuBtn.addEventListener('click', () => { const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(open)); });
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+
+  const texts = { address: SITE.address, plus: SITE.plus, coords: `${SITE.lat.toFixed(6)}, ${SITE.lon.toFixed(6)}` };
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const text = texts[b.dataset.copy];
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch { ok = legacyCopy(text); }
+    toast(ok ? t('copied') : t('copy_fail'));
+  }));
+}
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  ta.remove();
+  return ok;
+}
+let toastTimer = 0;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ================= notes ================= */
+function initNotes() {
+  const ta = $('#notes-text'), st = $('#notes-status'), pr = $('#notes-print'), clr = $('#notes-clear');
+  ta.value = store.get('notes', '');
+  pr.textContent = ta.value;
+  let tm = 0;
+  ta.addEventListener('input', () => {
+    pr.textContent = ta.value;
+    clearTimeout(tm);
+    tm = setTimeout(() => {
+      store.set('notes', ta.value);
+      const n = istNow();
+      st.textContent = `${t('notes_saved')} · ${pad2(n.h)}:${pad2(n.mi)}:${pad2(n.s)}`;
+    }, 350);
+  });
+  let armed = false, at = 0;
+  const disarm = () => { armed = false; clr.classList.remove('armed'); clr.textContent = t('notes_clear'); };
+  clr.addEventListener('click', () => {
+    if (!armed) { armed = true; clr.classList.add('armed'); clr.textContent = t('notes_confirm'); at = setTimeout(disarm, 4000); return; }
+    clearTimeout(at); ta.value = ''; pr.textContent = ''; store.set('notes', ''); st.textContent = t('notes_cleared'); disarm();
+  });
+}
+
+/* ================= map ================= */
+let map = null, layers = {}, marker = null, qLine = null, kMarker = null;
+function pinIcon(cls) {
+  return L.divIcon({ className: 'pin ' + cls, iconSize: [36, 44], iconAnchor: [18, 44], popupAnchor: [0, -40],
+    html: '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 29S3 19.5 3 11.5a9 9 0 1 1 18 0C21 19.5 12 29 12 29z"/><circle cx="12" cy="11.5" r="3.4" fill="#f8f4e7" stroke="none"/></svg>' });
+}
+function updatePopup() {
+  if (!marker) return;
+  const box = document.createElement('div');
+  const b = document.createElement('strong'); b.textContent = t('name');
+  const p = document.createElement('div'); p.textContent = SITE.address; p.style.marginTop = '4px';
+  box.append(b, p);
+  marker.bindPopup(box);
+}
+function updateQiblaButton() {
+  const b = $('#qibla-toggle');
+  b.setAttribute('aria-pressed', String(state.qOn));
+  $('#qibla-toggle-txt').textContent = t(state.qOn ? 'hide_q' : 'show_q');
+}
+function setLayer(k) {
+  if (!map) return;
+  Object.values(layers).forEach((l) => map.removeLayer(l));
+  layers[k].addTo(map);
+  map.setMaxZoom(layers[k].options.maxZoom);
+  $$('#seg-layer button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layer === k)));
+}
+function initMap() {
+  const btn = $('#qibla-toggle');
+  if (typeof L === 'undefined') {
+    $('#map').hidden = true; $('#map-fail').hidden = false; btn.disabled = true; $('#seg-layer').style.display = 'none';
+    return;
+  }
+  map = L.map('map', { scrollWheelZoom: false }).setView([SITE.lat, SITE.lon], 17);
+  layers = {
+    street: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }),
+    satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics and the GIS User Community' }),
+    terrain: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, subdomains: 'abc', attribution: 'Map data © OpenStreetMap contributors, SRTM | Style © OpenTopoMap (CC-BY-SA)' })
+  };
+  setLayer('street');
+  L.control.scale({ imperial: false }).addTo(map);
+  marker = L.marker([SITE.lat, SITE.lon], { icon: pinIcon('') }).addTo(map);
+  updatePopup();
+  qLine = L.polyline(greatCircle(SITE.lat, SITE.lon, KAABA.lat, KAABA.lon, 96), { color: '#9fe3c6', weight: 4, opacity: .95, dashArray: '10 8' });
+  kMarker = L.marker([KAABA.lat, KAABA.lon], { icon: pinIcon('kaaba') });
+  map.on('click', () => map.scrollWheelZoom.enable());
+  map.on('mouseout', () => map.scrollWheelZoom.disable());
+  $('#seg-layer').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setLayer(b.dataset.layer); });
+  btn.addEventListener('click', () => {
+    state.qOn = !state.qOn;
+    if (state.qOn) {
+      qLine.addTo(map); kMarker.addTo(map);
+      map.fitBounds(qLine.getBounds(), { padding: [40, 40] });
+    } else {
+      map.removeLayer(qLine); map.removeLayer(kMarker);
+      map.setView([SITE.lat, SITE.lon], 17);
+    }
+    updateQiblaButton();
+  });
+  window.addEventListener('load', () => map.invalidateSize());
+}
+
+/* ================= scroll reveal ================= */
+function initReveal() {
+  const items = $$('.rv');
+  if (REDUCED || !('IntersectionObserver' in window)) { items.forEach((e) => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.08 });
+  items.forEach((e) => io.observe(e));
+}
+
+/* ================= init ================= */
+function init() {
+  Object.assign(els, {
+    plist: $('#plist'), basis: $('#basis'), friday: $('#friday-note'), date: $('#date'), method: $('#method'),
+    clock: $('#clock'), clockDate: $('#clock-date'), jd: $('#cal-jd'), jdn: $('#cal-jdn'),
+    greg: $('#cal-greg'), hijri: $('#cal-hijri'), hijriEve: $('#cal-hijri-eve'), shamsi: $('#cal-shamsi'),
+    nextName: $('#next-name'), nextAt: $('#next-at'), countdown: $('#countdown'), cdBox: $('#cd-box'), nextOff: $('#next-off'), ring: $('#ring'),
+    sAlt: $('#s-alt'), sAz: $('#s-az'), sDec: $('#s-dec'), sLon: $('#s-lon'),
+    rSolar: $('#r-solar'), rLst: $('#r-lst'), rEqt: $('#r-eqt')
+  });
+  if (HERO_PHOTO) $('#hero-bg').style.backgroundImage = `url("${HERO_PHOTO}")`;
+  $$('.js-coords').forEach((e) => { e.textContent = COORD; });
+  $$('.js-plus').forEach((e) => { e.textContent = SITE.plus; });
+  $$('.js-plus-short').forEach((e) => { e.textContent = SITE.plusShort; });
+  ['#dir-link', '#maps-link', '#maps-fallback'].forEach((s) => { const a = $(s); if (a) a.href = SITE.maps; });
+  $('#dms').textContent = `${fmtDMS(DMS.lat, 'N', 2)}, ${fmtDMS(DMS.lon, 'E', 3)}`;
+  $('#q-bearing').textContent = `${Q.bearing.toFixed(2)}° (${CARDINALS[Math.round(Q.bearing / 22.5) % 16]})`;
+  $('#q-dist').textContent = `${Math.round(Q.km).toLocaleString('en-IN')} km`;
+  $('#needle').style.transform = `rotate(${Q.bearing}deg)`;
+  state.sel = (({ y, m, d }) => ({ y, m, d }))(istNow());
+  buildWatermark();
+  buildAstro();
+  bindControls();
+  initNotes();
+  initMap();
+  initReveal();
+  applyLang();
+  playIntro();
+}
+init();
+})();
+</script>
+</body>
+</html>
